@@ -26,6 +26,9 @@ const OurivesariaRinchoaProject = lazy(
 const AiChatApiProject = lazy(
   () => import('../features/projects/AiChatApiProjectPage'),
 )
+const CasasIluminadasProject = lazy(
+  () => import('../features/projects/CasasIluminadasProjectPage'),
+)
 const ProdMonitorProject = lazy(
   () => import('../features/projects/ProdMonitorProjectPage'),
 )
@@ -62,6 +65,10 @@ export const router = createBrowserRouter([
       },
       { path: 'projects/home-assistant', element: <HomeAssistantProject /> },
       { path: 'projects/ai-chat-api', element: <AiChatApiProject /> },
+      {
+        path: 'projects/casas-iluminadas',
+        element: <CasasIluminadasProject />,
+      },
       { path: 'projects/prod-monitor', element: <ProdMonitorProject /> },
       { path: 'education', element: <Education /> },
       { path: 'conferences', element: <Conferences /> },
