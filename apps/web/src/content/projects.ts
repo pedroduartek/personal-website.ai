@@ -212,7 +212,7 @@ function getProjects(): Project[] {
           "A mobile-first map of decorated houses: in-browser camera, abuse protection and moderation, all on Cloudflare's free tier with hard budget ceilings.",
         media: {
           src: casasIluminadasScreenshot,
-          alt: 'Casas Iluminadas homepage with the top-rated decorated houses',
+          alt: 'Casas Iluminadas on a phone: the homepage, the map, the list of houses nearby, and a house page',
           fit: 'cover',
           objectPosition: 'center top',
         },
