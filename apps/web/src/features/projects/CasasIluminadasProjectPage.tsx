@@ -2,7 +2,33 @@ import { Link } from 'react-router-dom'
 import GithubButton from '../../components/GithubButton'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'
-import casasIluminadasScreenshot from '../../images/casas_iluminadas.webp'
+import houseScreen from '../../images/casas_iluminadas_casa.webp'
+import homeScreen from '../../images/casas_iluminadas_home.webp'
+import listScreen from '../../images/casas_iluminadas_lista.webp'
+import mapScreen from '../../images/casas_iluminadas_mapa.webp'
+
+const phoneScreens = [
+  {
+    src: homeScreen,
+    caption: 'Homepage',
+    alt: 'Casas Iluminadas homepage on a phone with the top-rated houses',
+  },
+  {
+    src: mapScreen,
+    caption: 'Map',
+    alt: 'Casas Iluminadas map on a phone with house pins near the visitor',
+  },
+  {
+    src: listScreen,
+    caption: 'Houses nearby',
+    alt: 'Casas Iluminadas list of houses nearby with a radius filter',
+  },
+  {
+    src: houseScreen,
+    caption: 'House page',
+    alt: 'Casas Iluminadas house page with photos, rating and directions',
+  },
+]
 
 const projectHighlights = [
   {
@@ -131,23 +157,27 @@ export default function CasasIluminadasProjectPage() {
           </section>
 
           <section className="mb-12">
-            <a
-              href={liveSiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="theme-card mx-auto block w-full overflow-hidden md:max-w-[80%]"
-              aria-label="Open the Casas Iluminadas homepage"
-            >
-              <img
-                src={casasIluminadasScreenshot}
-                alt="Casas Iluminadas homepage with the top-rated decorated houses"
-                width={1280}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="block h-auto w-full"
-              />
-            </a>
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
+              On a Phone
+            </h2>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              {phoneScreens.map((screen) => (
+                <figure key={screen.caption} className="m-0">
+                  <img
+                    src={screen.src}
+                    alt={screen.alt}
+                    width={786}
+                    height={1704}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full rounded-2xl border border-border"
+                  />
+                  <figcaption className="mt-2 text-center text-sm text-foreground-muted">
+                    {screen.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </section>
 
           <section className="mb-12">
