@@ -1,3 +1,4 @@
+import casasIluminadasScreenshot from '../images/casas_iluminadas.webp'
 import duartekScreenshot from '../images/duartek.webp'
 import haScreenshot from '../images/ha.webp'
 import ollamaSlidePreview from '../images/ollama_slide.webp'
@@ -182,6 +183,42 @@ function getProjects(): Project[] {
       },
       featured: true,
       startDate: '2026-02',
+    },
+    {
+      slug: 'casas-iluminadas',
+      title: 'Casas Iluminadas',
+      description:
+        'A public, mobile-first map of decorated houses for Christmas and Halloween. Anyone can find the best-lit houses nearby, add a house with photos and short clips, rate it, comment, and get directions, with no account and no app to install.',
+      problem:
+        'Every December people drive around looking for the houses that go all out with lights, but the good ones spread by word of mouth and are easy to miss. I wanted one place to find them on a map, built for a phone in a car at night, open to anyone without sign-up, and safe to run in public: resistant to spam and abuse, private by default, and free to host with no risk of a surprise bill.',
+      approach:
+        "It runs entirely on Cloudflare's free tier: a Worker serves the static frontend and the API, D1 stores houses, ratings and comments, and R2 stores the media. The frontend is plain HTML, CSS and ES modules with Leaflet, with no build step. Photos are resized and re-encoded on the phone and the server strips all metadata; clips of up to 5 seconds are recorded with the site's own camera or re-recorded from the gallery, which drops sound and location. Every write goes through Turnstile, per-network rate limits, a spam filter and community reports with a moderation board, and hard budget ceilings refuse uploads long before the free tier runs out. Link previews are generated per house, with its photo, rating and address.",
+      technologies: [
+        'Cloudflare Workers',
+        'Cloudflare D1',
+        'Cloudflare R2',
+        'Turnstile',
+        'TypeScript',
+        'Leaflet',
+        'Vitest',
+      ],
+      links: {
+        demo: 'https://casasiluminadas.com',
+        github: 'https://github.com/pedroduartek/casas-iluminadas',
+      },
+      homeHero: {
+        eyebrow: 'Community map on the edge',
+        summary:
+          "A mobile-first map of decorated houses: in-browser camera, abuse protection and moderation, all on Cloudflare's free tier with hard budget ceilings.",
+        media: {
+          src: casasIluminadasScreenshot,
+          alt: 'Casas Iluminadas homepage with the top-rated decorated houses',
+          fit: 'cover',
+          objectPosition: 'center top',
+        },
+      },
+      featured: true,
+      startDate: '2026-12',
     },
     {
       slug: 'prod-monitor',

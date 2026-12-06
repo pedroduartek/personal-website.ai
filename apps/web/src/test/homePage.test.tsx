@@ -349,9 +349,9 @@ describe('HomePage hero carousel', () => {
 
     expect(
       within(carousel).getByRole('link', {
-        name: /AI Chat API/i,
+        name: /Casas Iluminadas/i,
       }),
-    ).toHaveAttribute('href', '/projects/ai-chat-api')
+    ).toHaveAttribute('href', '/projects/casas-iluminadas')
   })
 
   it('opens the chat widget when the AI chat slide is clicked', async () => {
@@ -568,9 +568,9 @@ describe('HomePage hero carousel', () => {
 
     expect(
       within(carousel).getByRole('link', {
-        name: /AI Chat API/i,
+        name: /Casas Iluminadas/i,
       }),
-    ).toHaveAttribute('href', '/projects/ai-chat-api')
+    ).toHaveAttribute('href', '/projects/casas-iluminadas')
     expect(
       within(carousel).queryByRole('button', {
         name: /Open Command Palette/i,

@@ -84,6 +84,15 @@ function getSlideTheme(slug: string) {
         mediaFrame:
           'bg-rose-400/12 dark:bg-rose-400/16 border-rose-300/20 dark:border-rose-300/20',
       }
+    case 'casas-iluminadas':
+      return {
+        shell:
+          'from-red-500/26 via-amber-400/12 to-transparent dark:from-red-500/20 dark:via-amber-400/10 dark:to-transparent',
+        halo: 'bg-amber-400/12 dark:bg-amber-400/18',
+        badge: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
+        mediaFrame:
+          'bg-red-500/12 dark:bg-red-500/16 border-amber-300/20 dark:border-amber-300/20',
+      }
     case 'ai-chat-api':
       return {
         shell:
