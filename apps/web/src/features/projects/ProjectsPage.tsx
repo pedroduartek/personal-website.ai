@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import TechIcon from '../../components/TechIcon'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'

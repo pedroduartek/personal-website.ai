@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import cvPdf from '../../CV/Pedro_Duarte_CV.pdf'
 import { useTheme } from '../../app/theme/ThemeProvider'
 import { profile } from '../../content/profile'

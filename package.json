@@ -12,7 +12,7 @@
     "check": "pnpm -r check"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.4"
+    "@biomejs/biome": "^2.6.10"
   },
   "pnpm": {
     "overrides": {
@@ -23,7 +23,8 @@
       "form-data": ">=4.0.6",
       "gray-matter>js-yaml": "^3.15.0",
       "sharp": ">=0.35.0",
-      "postcss": ">=8.5.18"
+      "postcss": ">=8.5.18",
+      "@tailwindcss/typography>postcss-selector-parser": "^6.1.5"
     },
     "onlyBuiltDependencies": ["esbuild", "sharp"]
   }
