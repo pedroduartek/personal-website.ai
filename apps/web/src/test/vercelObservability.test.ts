@@ -1,24 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { getVercelObservabilityConfigString } from '../utils/vercelObservability'
+import vercelJson from '../../vercel.json?raw'
 
-describe('vercel observability config', () => {
-  it('stays disabled outside production', () => {
-    expect(getVercelObservabilityConfigString(false)).toBeUndefined()
-  })
+type Rewrite = { source: string; destination: string }
 
-  it('uses neutral first-party relay paths in production', () => {
+describe('vercel observability', () => {
+  it('does not rewrite into /_vercel, which Vercel never routes to', () => {
+    // A rewrite to /_vercel/* falls through to the SPA index.html, so the
+    // analytics scripts must load from Vercel's default paths directly.
+    const { rewrites } = JSON.parse(vercelJson) as { rewrites: Rewrite[] }
+
     expect(
-      JSON.parse(getVercelObservabilityConfigString(true) ?? 'null'),
-    ).toEqual({
-      analytics: {
-        scriptSrc: '/relay/insights/script.js',
-        viewEndpoint: '/relay/insights/view',
-        eventEndpoint: '/relay/insights/event',
-      },
-      speedInsights: {
-        scriptSrc: '/relay/speed-insights/script.js',
-        endpoint: '/relay/speed-insights/vitals',
-      },
-    })
+      rewrites.filter((r) => r.destination.startsWith('/_vercel/')),
+    ).toEqual([])
   })
 })
