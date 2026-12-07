@@ -255,6 +255,31 @@ export default function TechIcon({ tech, className }: Props) {
     )
   }
 
+  if (t.includes('cloudflare')) {
+    return (
+      <span
+        className={`${className ?? ''} inline-block rounded-md overflow-hidden`}
+      >
+        <svg className="w-full h-full" viewBox="0 0 24 24" aria-hidden>
+          <title>Cloudflare</title>
+          <rect width="24" height="24" rx="4" fill="#fff" />
+          <circle cx="18" cy="12.4" r="3" fill="#FBAD41" />
+          <rect x="14" y="13" width="7" height="3.2" rx="1.6" fill="#FBAD41" />
+          <circle cx="12.5" cy="11" r="5" fill="#F38020" />
+          <circle cx="7.5" cy="13" r="3.2" fill="#F38020" />
+          <rect
+            x="4.3"
+            y="13"
+            width="13"
+            height="3.2"
+            rx="1.6"
+            fill="#F38020"
+          />
+        </svg>
+      </span>
+    )
+  }
+
   if (t.includes('vitest')) {
     return (
       <span
