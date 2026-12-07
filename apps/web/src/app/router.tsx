@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter } from 'react-router'
 import ErrorBoundary from '../components/ErrorBoundary'
 import AppLayout from './layout/AppLayout'
 

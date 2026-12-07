@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import WebsitePeek from '../../components/WebsitePeek'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'

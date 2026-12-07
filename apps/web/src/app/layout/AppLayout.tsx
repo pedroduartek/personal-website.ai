@@ -4,7 +4,7 @@ import {
   Outlet,
   NavLink as RouterNavLink,
   useLocation,
-} from 'react-router-dom'
+} from 'react-router'
 import ChatWidget from '../../components/ChatWidget'
 import { CommandPalette } from '../../components/CommandPalette'
 import CommandPaletteTip from '../../components/CommandPalette/CommandPaletteTip'

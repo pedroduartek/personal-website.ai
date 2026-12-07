@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { useChatAvailability } from '../hooks/useChatAvailability'
 import ollamaIcon from '../images/ollama.png'
 import { CHAT_API_URL, postJson, readApiError } from '../utils/apiClient'
