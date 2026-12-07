@@ -295,11 +295,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
   }, [chatMode, onClose])
 
   const startCloseCountdown = useCallback(
-    ({
-      commandLine,
-    }: {
-      commandLine?: string
-    } = {}) => {
+    ({ commandLine }: { commandLine?: string } = {}) => {
       if (
         commandBusy ||
         emailSending ||
@@ -536,7 +532,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
         try {
           pendingConfirm.action()
           appendOutput('Download started in your browser.')
-        } catch (e) {
+        } catch {
           appendOutput('Failed to start download.')
         }
       } else {
@@ -849,7 +845,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
           // eslint-disable-next-line no-await-in-loop
           await sleep(120)
         }
-      } catch (error) {
+      } catch (_error) {
         if (!execution.interrupted && isExecutionCurrent(execution)) {
           appendOutput('Chat service unavailable.')
         }
@@ -951,7 +947,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
         // eslint-disable-next-line no-await-in-loop
         await sleep(80)
       }
-    } catch (error) {
+    } catch (_error) {
       if (!execution.interrupted && isExecutionCurrent(execution)) {
         appendOutput('Command failed.')
       }

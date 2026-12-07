@@ -27,7 +27,6 @@
     "yet-another-react-lightbox": "^3.33.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
     "@size-limit/file": "^11.2.0",
     "@tailwindcss/typography": "^0.5.20",
     "@testing-library/jest-dom": "^6.9.1",

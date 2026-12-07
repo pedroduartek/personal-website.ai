@@ -134,7 +134,7 @@ async function imageToAscii(url: string, charsWide?: number) {
     while (out.length && out[out.length - 1].trim() === '') out.pop()
 
     return out.length ? out : ['(ascii conversion produced no output)']
-  } catch (err) {
+  } catch (_err) {
     return ['(failed to generate ascii art)']
   }
 }
@@ -755,7 +755,7 @@ export async function runCommand(
       out.push('')
       // emit a single block with a sentinel so the terminal can render it specially
       out.push(`::ASCII_ART::\n${art.join('\n')}`)
-    } catch (e) {
+    } catch {
       // ignore failures and return textual info
     }
 

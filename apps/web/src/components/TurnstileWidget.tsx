@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTheme } from '../app/theme/ThemeProvider'
 import {
-  TURNSTILE_SCRIPT_SRC,
-  TURNSTILE_TEST_TOKEN,
   getTurnstileSiteKey,
   getTurnstileWidgetSize,
+  TURNSTILE_SCRIPT_SRC,
+  TURNSTILE_TEST_TOKEN,
 } from '../utils/turnstile'
 
 type TurnstileWidgetProps = {

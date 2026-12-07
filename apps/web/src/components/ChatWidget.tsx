@@ -229,7 +229,7 @@ export default function ChatWidget() {
             return
           }
         }
-      } catch (e) {
+      } catch {
         // if URL parsing fails, fall back to showing the reply
       }
 
