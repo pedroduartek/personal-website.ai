@@ -31,9 +31,9 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "(?:www\\.)?pedroduartek\\.pt" }],
-      "destination": "https://www.pedroduartek.com/:path*",
+      "destination": "https://www.pedroduartek.com/$1",
       "permanent": true
     }
   ],
