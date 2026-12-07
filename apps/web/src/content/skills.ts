@@ -30,7 +30,7 @@ export const skills: SkillGroup[] = [
       { name: 'Kubernetes', startDate: '2023-03-01' },
       { name: 'Azure DevOps Pipelines', startDate: '2023-03-01' },
       { name: 'ArgoCD', startDate: '2023-03-01' },
-      { name: 'Structurizr', startDate: '2026-01-01' },
+      { name: 'Structurizr', startDate: '2026-01-01', endDate: '2026-08' },
     ],
   },
   {
@@ -46,8 +46,8 @@ export const skills: SkillGroup[] = [
     category: 'AI',
     skills: [
       { name: 'Claude', startDate: '2026-02-01' },
-      { name: 'Codex', startDate: '2024-03-01' },
-      { name: 'GitHub Copilot', startDate: '2024-03-01' },
+      { name: 'Codex', startDate: '2024-03-01', endDate: '2026-08' },
+      { name: 'GitHub Copilot', startDate: '2024-03-01', endDate: '2026-08' },
       { name: 'Llama', startDate: '2026-02-01' },
     ],
   },

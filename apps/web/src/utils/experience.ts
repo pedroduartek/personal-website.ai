@@ -28,11 +28,14 @@ export function getExperience(): {
 /**
  * Calculate years from a given start date to current date
  * @param startDate - ISO date string (e.g., '2020-03-01')
+ * @param current - end of the period, today by default
  * @returns Number of full years
  */
-export function calculateYearsFromDate(startDate: string): number {
+export function calculateYearsFromDate(
+  startDate: string,
+  current: Date = new Date(),
+): number {
   const start = new Date(startDate)
-  const current = new Date()
 
   let years = current.getFullYear() - start.getFullYear()
   const monthDiff = current.getMonth() - start.getMonth()
@@ -52,11 +55,14 @@ export function calculateYearsFromDate(startDate: string): number {
  * Calculate full months from a given start date to current date.
  * Used to display sub-year experience in months instead of "0 years".
  * @param startDate - ISO date string (e.g., '2026-02-01')
+ * @param current - end of the period, today by default
  * @returns Number of full months
  */
-export function calculateMonthsFromDate(startDate: string): number {
+export function calculateMonthsFromDate(
+  startDate: string,
+  current: Date = new Date(),
+): number {
   const start = new Date(startDate)
-  const current = new Date()
 
   let months =
     (current.getFullYear() - start.getFullYear()) * 12 +
@@ -67,4 +73,32 @@ export function calculateMonthsFromDate(startDate: string): number {
   }
 
   return Math.max(0, months)
+}
+
+/**
+ * Experience with a skill, from its start date to its end month (inclusive)
+ * or to today when it is still in use.
+ * @param skill - startDate as 'YYYY-MM-DD', endDate as 'YYYY-MM'
+ */
+export function getSkillExperience(skill: {
+  startDate: string
+  endDate?: string
+}): { years: number; text: string; until?: string } {
+  let end = new Date()
+  let until: string | undefined
+  if (skill.endDate) {
+    const [year, month] = skill.endDate.split('-').map(Number)
+    end = new Date(year, month, 1)
+    until = new Date(year, month - 1, 1).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+    })
+  }
+
+  const years = calculateYearsFromDate(skill.startDate, end)
+  if (years >= 1) {
+    return { years, text: years === 1 ? '1 year' : `${years} years`, until }
+  }
+  const months = Math.max(1, calculateMonthsFromDate(skill.startDate, end))
+  return { years, text: months === 1 ? '1 month' : `${months} months`, until }
 }
