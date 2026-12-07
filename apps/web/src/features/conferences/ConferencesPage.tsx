@@ -51,7 +51,7 @@ export default function ConferencesPage() {
                   <img
                     src={item.logo}
                     alt={`${item.name} logo`}
-                    className="h-16 w-16 rounded object-contain"
+                    className="h-16 w-16 rounded-sm object-contain"
                   />
                 )}
                 <div className="flex-1">
@@ -134,7 +134,7 @@ export default function ConferencesPage() {
                       key={photo.src}
                       type="button"
                       onClick={() => openLightbox(item.name, index)}
-                      className="overflow-hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="overflow-hidden rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                     >
                       <img
                         src={photo.src}

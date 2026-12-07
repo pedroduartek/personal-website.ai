@@ -53,7 +53,7 @@ export default function WebsitePeek({
           aria-label={`Open ${title}`}
           className="absolute inset-0 z-10 flex items-end p-4"
         >
-          <span className="pointer-events-none inline-flex rounded-full bg-slate-950/82 px-3 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur">
+          <span className="pointer-events-none inline-flex rounded-full px-3 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-sm">
             Live preview. Click to open the site.
           </span>
         </a>

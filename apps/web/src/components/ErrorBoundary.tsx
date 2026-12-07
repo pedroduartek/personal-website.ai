@@ -48,7 +48,7 @@ export default function ErrorBoundary() {
             <summary className="mb-2 cursor-pointer text-foreground-subtle hover:text-foreground-muted">
               Error Details (dev only)
             </summary>
-            <pre className="overflow-auto rounded bg-surface-strong p-4 text-xs text-red-500 dark:text-red-400">
+            <pre className="overflow-auto rounded-sm bg-surface-strong p-4 text-xs text-red-500 dark:text-red-400">
               {error.stack}
             </pre>
           </details>

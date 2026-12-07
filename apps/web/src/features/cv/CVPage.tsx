@@ -39,7 +39,7 @@ export default function CVPage() {
               <h2 className="mb-3 text-lg font-semibold text-foreground">
                 Preview
               </h2>
-              <div className="overflow-hidden rounded border border-border">
+              <div className="overflow-hidden rounded-sm border border-border">
                 <iframe
                   src={`${cvPdf}#view=FitH`}
                   title="CV Preview"

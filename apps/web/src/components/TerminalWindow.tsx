@@ -343,7 +343,7 @@ export default function TerminalWindow({ onClose }: TerminalWindowProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[55] bg-overlay/16 backdrop-blur-[1px]"
+      className="fixed inset-0 z-55 backdrop-blur-[1px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose()
