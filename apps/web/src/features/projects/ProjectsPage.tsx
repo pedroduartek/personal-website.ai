@@ -59,7 +59,7 @@ export default function ProjectsPage() {
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.slice(0, 3).map((tech) => (
                     <span key={tech} className="theme-chip">
-                      <span className="flex-shrink-0">
+                      <span className="shrink-0">
                         <TechIcon tech={tech} className="w-5 h-5" />
                       </span>
                       <span className="leading-normal">{tech}</span>

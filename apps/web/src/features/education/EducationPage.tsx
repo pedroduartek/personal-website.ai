@@ -117,7 +117,7 @@ export default function EducationPage() {
                     <img
                       src={item.logo}
                       alt={`${item.name} logo`}
-                      className="h-16 w-16 rounded object-contain"
+                      className="h-16 w-16 rounded-sm object-contain"
                     />
                   )}
                   <div className="flex-1">

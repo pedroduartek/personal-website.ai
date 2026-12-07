@@ -394,7 +394,7 @@ export default function ChatWidget() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded p-1 text-foreground-muted hover:text-foreground"
+              className="rounded-sm p-1 text-foreground-muted hover:text-foreground"
               aria-label="Close chat"
             >
               ✕
@@ -409,7 +409,7 @@ export default function ChatWidget() {
                 type="button"
                 aria-label="Dismiss note"
                 onClick={() => setShowNote(false)}
-                className="absolute right-2 top-2 rounded p-1 text-amber-700 hover:text-amber-900 dark:text-yellow-200 dark:hover:text-white"
+                className="absolute right-2 top-2 rounded-sm p-1 text-amber-700 hover:text-amber-900 dark:text-yellow-200 dark:hover:text-white"
               >
                 ✕
               </button>
@@ -434,7 +434,7 @@ export default function ChatWidget() {
                 {messages.map((m) => (
                   <div
                     key={m.id}
-                    className={`max-w-[85%] rounded-lg p-2 text-sm break-words whitespace-pre-wrap ${
+                    className={`max-w-[85%] rounded-lg p-2 text-sm wrap-break-word whitespace-pre-wrap ${
                       m.from === 'user'
                         ? 'ml-auto bg-indigo-700 text-white'
                         : 'bg-surface-muted text-foreground-muted'
@@ -659,7 +659,7 @@ export default function ChatWidget() {
                     awaitingReply ? 'Waiting for reply...' : 'Type a message...'
                   }
                   disabled={awaitingReply}
-                  className={`theme-input rounded px-3 py-2 ${awaitingReply ? 'opacity-70' : ''}`}
+                  className={`theme-input rounded-sm px-3 py-2 ${awaitingReply ? 'opacity-70' : ''}`}
                 />
                 {input.length > 400 && (
                   <span

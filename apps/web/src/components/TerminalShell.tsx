@@ -991,7 +991,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
     : ''
   const promptTextClass =
     'block h-6 w-full whitespace-pre px-0 py-0.5 text-sm leading-5 font-mono'
-  const promptInputClass = `${promptTextClass} appearance-none border-0 bg-transparent caret-white focus:outline-none`
+  const promptInputClass = `${promptTextClass} appearance-none border-0 bg-transparent caret-white focus:outline-hidden`
   const promptPlaceholder =
     commandBusy || emailSending
       ? 'running... press Ctrl+C or Cmd+C twice to interrupt'

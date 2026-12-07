@@ -384,10 +384,10 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   return (
     <>
       {clipboardNotice ? (
-        <div className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] flex justify-center sm:justify-end">
+        <div className="pointer-events-none fixed inset-x-4 bottom-4 z-60 flex justify-center sm:justify-end">
           <output
             aria-live="polite"
-            className="block w-full max-w-md rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800 shadow-lg backdrop-blur-sm dark:text-emerald-200"
+            className="block w-full max-w-md rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800 shadow-lg backdrop-blur-xs dark:text-emerald-200"
           >
             {clipboardNotice.message}
           </output>
@@ -397,7 +397,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       {isOpen ? (
         // biome-ignore lint/a11y/useKeyWithClickEvents: Keyboard events handled by window listener in useEffect
         <div
-          className="fixed inset-0 z-50 bg-overlay/55 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-overlay/55 backdrop-blur-xs"
           onClick={onClose}
           aria-label="Close command palette"
         >
