@@ -97,6 +97,8 @@ export interface SkillGroup {
 export interface Skill {
   name: string
   startDate: string
+  /** Last month in use, 'YYYY-MM'; omit while still in use. */
+  endDate?: string
 }
 
 export interface ContentCard {
