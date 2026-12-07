@@ -15,3 +15,10 @@ if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
     }),
   })
 }
+
+if (typeof window !== 'undefined' && !('AnimationEvent' in window)) {
+  Object.defineProperty(window, 'AnimationEvent', {
+    writable: true,
+    value: Event,
+  })
+}

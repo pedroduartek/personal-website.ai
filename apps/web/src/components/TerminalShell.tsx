@@ -295,11 +295,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
   }, [chatMode, onClose])
 
   const startCloseCountdown = useCallback(
-    ({
-      commandLine,
-    }: {
-      commandLine?: string
-    } = {}) => {
+    ({ commandLine }: { commandLine?: string } = {}) => {
       if (
         commandBusy ||
         emailSending ||
@@ -536,7 +532,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
         try {
           pendingConfirm.action()
           appendOutput('Download started in your browser.')
-        } catch (e) {
+        } catch {
           appendOutput('Failed to start download.')
         }
       } else {
@@ -849,7 +845,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
           // eslint-disable-next-line no-await-in-loop
           await sleep(120)
         }
-      } catch (error) {
+      } catch (_error) {
         if (!execution.interrupted && isExecutionCurrent(execution)) {
           appendOutput('Chat service unavailable.')
         }
@@ -951,7 +947,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
         // eslint-disable-next-line no-await-in-loop
         await sleep(80)
       }
-    } catch (error) {
+    } catch (_error) {
       if (!execution.interrupted && isExecutionCurrent(execution)) {
         appendOutput('Command failed.')
       }
@@ -995,7 +991,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
     : ''
   const promptTextClass =
     'block h-6 w-full whitespace-pre px-0 py-0.5 text-sm leading-5 font-mono'
-  const promptInputClass = `${promptTextClass} appearance-none border-0 bg-transparent caret-white focus:outline-none`
+  const promptInputClass = `${promptTextClass} appearance-none border-0 bg-transparent caret-white focus:outline-hidden`
   const promptPlaceholder =
     commandBusy || emailSending
       ? 'running... press Ctrl+C or Cmd+C twice to interrupt'

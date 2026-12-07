@@ -68,7 +68,7 @@ export default function AboutPage() {
               <h1 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
                 About Me
               </h1>
-              <p className="max-w-3xl text-lg leading-8 text-foreground-muted md:text-xl">
+              <p className="max-w-3xl text-lg leading-8 text-foreground-muted md:text-xl/7">
                 {profile.bio}
               </p>
             </section>
@@ -82,7 +82,7 @@ export default function AboutPage() {
                   {section.body.map((paragraph) => (
                     <p
                       key={paragraph}
-                      className="text-base leading-8 text-foreground-muted md:text-lg"
+                      className="text-base leading-8 text-foreground-muted md:text-lg/7"
                     >
                       {paragraph}
                     </p>
@@ -135,7 +135,7 @@ export default function AboutPage() {
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="w-full overflow-hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full overflow-hidden rounded-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               >
                 <img
                   src={systemDesign}

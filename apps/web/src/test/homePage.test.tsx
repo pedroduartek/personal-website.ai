@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter, RouterProvider, createMemoryRouter } from 'react-router'
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import AppLayout from '../app/layout/AppLayout'
 import { THEME_STORAGE_KEY, ThemeProvider } from '../app/theme/ThemeProvider'
@@ -593,7 +593,7 @@ describe('HomePage hero carousel', () => {
       within(carousel).getByRole('link', {
         name: /DUARTEK Website/i,
       }),
-    ).toHaveClass('h-[31rem]')
+    ).toHaveClass('h-124')
 
     fireEvent.keyDown(carousel, { key: 'End' })
 
@@ -601,7 +601,7 @@ describe('HomePage hero carousel', () => {
       within(carousel).getByRole('button', {
         name: /Open AI Chat Assistant/i,
       }),
-    ).toHaveClass('h-[31rem]')
+    ).toHaveClass('h-124')
 
     expect(within(carousel).getByTestId('carousel-media-panel')).toHaveClass(
       'hidden',

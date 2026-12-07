@@ -24,7 +24,7 @@ export default function CommandPaletteTip() {
       used =
         typeof window !== 'undefined' &&
         localStorage.getItem('commandPaletteUsed') !== null
-    } catch (e) {
+    } catch {
       dismissed = false
       used = false
     }
@@ -58,7 +58,7 @@ export default function CommandPaletteTip() {
           clearShowTimer()
           return
         }
-      } catch (e) {
+      } catch {
         // ignore
       }
       // don't start another timer if one exists
@@ -141,7 +141,7 @@ export default function CommandPaletteTip() {
       try {
         if (typeof window !== 'undefined')
           localStorage.setItem('commandPaletteTipDismissed', '1')
-      } catch (e) {
+      } catch {
         // ignore
       }
       // start hide animation
@@ -187,7 +187,7 @@ export default function CommandPaletteTip() {
     try {
       if (typeof window !== 'undefined')
         localStorage.setItem('commandPaletteTipDismissed', '1')
-    } catch (e) {
+    } catch {
       // ignore
     }
     setVisible(false)
@@ -197,7 +197,7 @@ export default function CommandPaletteTip() {
   if (!mounted) return null
 
   const baseClasses =
-    'max-w-xs cursor-pointer select-none rounded-lg border border-border bg-surface-strong/95 px-3 py-2 text-sm text-foreground shadow-2xl backdrop-blur transition-[opacity,transform] duration-500 ease-in-out'
+    'max-w-xs cursor-pointer select-none rounded-lg border border-border bg-surface-strong/95 px-3 py-2 text-sm text-foreground shadow-2xl backdrop-blur-sm transition-[opacity,transform] duration-500 ease-in-out'
   const visibleClass = visible ? 'opacity-100 shadow-2xl' : 'opacity-0'
 
   // fixed style when button scrolls away

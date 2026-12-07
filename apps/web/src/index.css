@@ -1,6 +1,17 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+
+@config "../tailwind.config.js";
+
+@source "../index.html";
+@source "./";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant hover (&:hover);
+
+@theme {
+  --default-ring-width: 3px;
+  --default-ring-color: rgb(59 130 246 / 0.5);
+}
 
 @font-face {
   font-family: "Space Grotesk";
@@ -8,6 +19,171 @@
   font-weight: 300 700;
   font-display: optional;
   src: url("/fonts/SpaceGrotesk-variable.woff2") format("woff2");
+}
+
+/* Tailwind 3 preflight defaults that Tailwind 4 changed. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .theme-card {
+    @apply rounded-lg border border-border bg-surface shadow-xs shadow-slate-950/5;
+  }
+
+  .theme-card-hover {
+    @apply rounded-lg border border-border bg-surface shadow-xs shadow-slate-950/5 transition-all duration-300 hover:scale-[1.02] hover:border-brand/40 hover:bg-surface-muted hover:shadow-lg;
+  }
+
+  .theme-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand;
+  }
+
+  .theme-button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 font-semibold text-white shadow-xs transition-all duration-200 hover:scale-[1.03] hover:bg-brand-700 hover:shadow-lg;
+  }
+
+  .theme-button-secondary {
+    @apply rounded-lg border border-border bg-transparent px-4 py-2 text-sm font-medium text-foreground-muted transition-all duration-200 hover:scale-105 hover:border-border-strong hover:bg-surface-muted hover:text-foreground hover:shadow-lg;
+  }
+
+  .theme-button-secondary-prominent {
+    @apply rounded-lg border border-border bg-transparent px-6 py-3 text-center font-semibold text-foreground transition-all duration-200 hover:scale-105 hover:border-border-strong hover:bg-surface-muted hover:shadow-lg;
+  }
+
+  .theme-input {
+    @apply w-full rounded-lg border border-border bg-surface-muted px-4 py-3 text-sm text-foreground outline-hidden transition placeholder:text-foreground-subtle focus:border-border-strong focus:bg-surface focus:ring-2 focus:ring-brand/20;
+  }
+
+  .theme-chip {
+    @apply inline-flex items-center gap-2 rounded-sm bg-surface-muted px-2 py-1 text-xs text-foreground-muted;
+  }
+
+  .theme-kbd {
+    @apply rounded-sm bg-surface-muted px-1.5 py-0.5 text-xs text-foreground-subtle;
+  }
+
+  .theme-prose {
+    @apply prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-foreground-muted prose-strong:text-foreground prose-li:text-foreground-muted prose-code:text-foreground prose-a:text-brand prose-a:no-underline prose-a:hover:text-brand-700;
+  }
+}
+
+@utility live-text-pulse {
+  animation: liveTextPulse 1.9s ease-in-out infinite;
+  will-change: color, text-shadow;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    color: rgb(96 165 250);
+    text-shadow: none;
+  }
+}
+
+@utility animate-carousel-slide-in-forward {
+  animation: carouselSlideInForward 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-carousel-slide-in-backward {
+  animation: carouselSlideInBackward 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-route-panel-enter {
+  animation: routePanelEnter 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility thinking-spotlight {
+  color: transparent;
+  background-size: 220% 100%;
+  animation: thinkingSpotlight 1.8s linear infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  will-change: background-position;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
+@utility thinking-spotlight-surface {
+  background-image: linear-gradient(
+    110deg,
+    rgb(var(--color-foreground-subtle) / 0.28) 0%,
+    rgb(var(--color-foreground-subtle) / 0.62) 32%,
+    rgb(var(--color-foreground) / 0.96) 50%,
+    rgb(var(--color-foreground-subtle) / 0.62) 68%,
+    rgb(var(--color-foreground-subtle) / 0.28) 100%
+  );
+}
+
+@utility thinking-spotlight-terminal {
+  background-image: linear-gradient(
+    110deg,
+    rgb(var(--color-terminal-green) / 0.22) 0%,
+    rgb(var(--color-terminal-green) / 0.52) 32%,
+    rgb(var(--color-terminal-accent) / 0.95) 50%,
+    rgb(var(--color-terminal-green) / 0.52) 68%,
+    rgb(var(--color-terminal-green) / 0.22) 100%
+  );
+}
+
+@utility custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-scrollbar) / 0.38) transparent;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 9999px;
+    margin: 6px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--color-scrollbar) / 0.28);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    transition: background-color 0.18s ease;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--color-scrollbar) / 0.52);
+  }
 }
 
 @layer base {
@@ -80,59 +256,17 @@
   }
 
   :where(
-      a,
-      button,
-      input,
-      textarea,
-      select,
-      summary,
-      [role="button"],
-      [role="link"],
-      [tabindex]:not([tabindex="-1"])
-    ) {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background;
-  }
-}
-
-@layer components {
-  .theme-card {
-    @apply rounded-lg border border-border bg-surface shadow-sm shadow-slate-950/5;
-  }
-
-  .theme-card-hover {
-    @apply rounded-lg border border-border bg-surface shadow-sm shadow-slate-950/5 transition-all duration-300 hover:scale-[1.02] hover:border-brand/40 hover:bg-surface-muted hover:shadow-lg;
-  }
-
-  .theme-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand;
-  }
-
-  .theme-button-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.03] hover:bg-brand-700 hover:shadow-lg;
-  }
-
-  .theme-button-secondary {
-    @apply rounded-lg border border-border bg-transparent px-4 py-2 text-sm font-medium text-foreground-muted transition-all duration-200 hover:scale-105 hover:border-border-strong hover:bg-surface-muted hover:text-foreground hover:shadow-lg;
-  }
-
-  .theme-button-secondary-prominent {
-    @apply rounded-lg border border-border bg-transparent px-6 py-3 text-center font-semibold text-foreground transition-all duration-200 hover:scale-105 hover:border-border-strong hover:bg-surface-muted hover:shadow-lg;
-  }
-
-  .theme-input {
-    @apply w-full rounded-lg border border-border bg-surface-muted px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-foreground-subtle focus:border-border-strong focus:bg-surface focus:ring-2 focus:ring-brand/20;
-  }
-
-  .theme-chip {
-    @apply inline-flex items-center gap-2 rounded bg-surface-muted px-2 py-1 text-xs text-foreground-muted;
-  }
-
-  .theme-kbd {
-    @apply rounded bg-surface-muted px-1.5 py-0.5 text-xs text-foreground-subtle;
-  }
-
-  .theme-prose {
-    @apply prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-foreground-muted prose-strong:text-foreground prose-li:text-foreground-muted prose-code:text-foreground prose-a:text-brand prose-a:no-underline hover:prose-a:text-brand-700;
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [role="button"],
+    [role="link"],
+    [tabindex]:not([tabindex="-1"])
+  ) {
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background;
   }
 }
 
@@ -200,103 +334,5 @@
       transform: translate3d(0, 0, 0) scale(1);
       filter: blur(0);
     }
-  }
-
-  .live-text-pulse {
-    animation: liveTextPulse 1.9s ease-in-out infinite;
-    will-change: color, text-shadow;
-  }
-
-  .animate-carousel-slide-in-forward {
-    animation: carouselSlideInForward 480ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
-  }
-
-  .animate-carousel-slide-in-backward {
-    animation: carouselSlideInBackward 480ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
-  }
-
-  .animate-route-panel-enter {
-    animation: routePanelEnter 340ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity, filter;
-  }
-
-  .thinking-spotlight {
-    color: transparent;
-    background-size: 220% 100%;
-    animation: thinkingSpotlight 1.8s linear infinite;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    will-change: background-position;
-  }
-
-  .thinking-spotlight-surface {
-    background-image: linear-gradient(
-      110deg,
-      rgb(var(--color-foreground-subtle) / 0.28) 0%,
-      rgb(var(--color-foreground-subtle) / 0.62) 32%,
-      rgb(var(--color-foreground) / 0.96) 50%,
-      rgb(var(--color-foreground-subtle) / 0.62) 68%,
-      rgb(var(--color-foreground-subtle) / 0.28) 100%
-    );
-  }
-
-  .thinking-spotlight-terminal {
-    background-image: linear-gradient(
-      110deg,
-      rgb(var(--color-terminal-green) / 0.22) 0%,
-      rgb(var(--color-terminal-green) / 0.52) 32%,
-      rgb(var(--color-terminal-accent) / 0.95) 50%,
-      rgb(var(--color-terminal-green) / 0.52) 68%,
-      rgb(var(--color-terminal-green) / 0.22) 100%
-    );
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .thinking-spotlight {
-      animation: none;
-      background-position: 50% 50%;
-    }
-
-    .live-text-pulse {
-      animation: none;
-      color: rgb(96 165 250);
-      text-shadow: none;
-    }
-
-    .animate-carousel-slide-in-forward,
-    .animate-carousel-slide-in-backward,
-    .animate-route-panel-enter {
-      animation: none;
-    }
-  }
-
-  .custom-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: rgb(var(--color-scrollbar) / 0.38) transparent;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-    border-radius: 9999px;
-    margin: 6px 0;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgb(var(--color-scrollbar) / 0.28);
-    border-radius: 9999px;
-    border: 2px solid transparent;
-    transition: background-color 0.18s ease;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(var(--color-scrollbar) / 0.52);
   }
 }
