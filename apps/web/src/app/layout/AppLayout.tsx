@@ -1,4 +1,4 @@
-import { Suspense, forwardRef, useEffect, useRef, useState } from 'react'
+import { forwardRef, Suspense, useEffect, useRef, useState } from 'react'
 import {
   Link,
   Outlet,
@@ -221,7 +221,7 @@ function Header({
                   try {
                     if (typeof window !== 'undefined')
                       localStorage.setItem('commandPaletteTipDismissed', '1')
-                  } catch (e) {
+                  } catch {
                     // ignore
                   }
                   onOpenCommandPalette()

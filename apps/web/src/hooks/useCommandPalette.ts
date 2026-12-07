@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
-  OPEN_COMMAND_PALETTE_EVENT,
   markCommandPaletteUsed,
+  OPEN_COMMAND_PALETTE_EVENT,
 } from '../utils/commandPalette'
 import { isKeyboardCapableDevice } from '../utils/headerLayout'
 

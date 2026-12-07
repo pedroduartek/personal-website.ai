@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import cvPdf from '../../CV/Pedro_Duarte_CV.pdf'
 import { useTheme } from '../../app/theme/ThemeProvider'
+import cvPdf from '../../CV/Pedro_Duarte_CV.pdf'
 import { profile } from '../../content/profile'
 import { useChatAvailability } from '../../hooks/useChatAvailability'
 import { openChatWidget } from '../../utils/chatWidget'

@@ -24,7 +24,7 @@ export default function CommandPaletteTip() {
       used =
         typeof window !== 'undefined' &&
         localStorage.getItem('commandPaletteUsed') !== null
-    } catch (e) {
+    } catch {
       dismissed = false
       used = false
     }
@@ -58,7 +58,7 @@ export default function CommandPaletteTip() {
           clearShowTimer()
           return
         }
-      } catch (e) {
+      } catch {
         // ignore
       }
       // don't start another timer if one exists
@@ -141,7 +141,7 @@ export default function CommandPaletteTip() {
       try {
         if (typeof window !== 'undefined')
           localStorage.setItem('commandPaletteTipDismissed', '1')
-      } catch (e) {
+      } catch {
         // ignore
       }
       // start hide animation
@@ -187,7 +187,7 @@ export default function CommandPaletteTip() {
     try {
       if (typeof window !== 'undefined')
         localStorage.setItem('commandPaletteTipDismissed', '1')
-    } catch (e) {
+    } catch {
       // ignore
     }
     setVisible(false)

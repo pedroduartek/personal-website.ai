@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
-import TechIcon from '../../components/TechIcon'
 import PageSEO from '../../components/seo/PageSEO'
+import TechIcon from '../../components/TechIcon'
 import { projects } from '../../content/projects'
 
 export default function ProjectsPage() {

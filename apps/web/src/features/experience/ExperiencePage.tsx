@@ -55,7 +55,7 @@ export default function ExperiencePage() {
           if (
             tech.length > value.length ||
             (tech.length === value.length &&
-              index < Number.parseInt(key.split('-')[1]))
+              index < Number.parseInt(key.split('-')[1], 10))
           ) {
             uniqueTechs.delete(key)
             uniqueTechs.set(`${tech}-${index}`, tech)

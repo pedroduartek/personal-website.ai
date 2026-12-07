@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useState } from 'react'
 import StyledLink from '../../components/StyledLink'
-import TurnstileWidget from '../../components/TurnstileWidget'
 import PageSEO from '../../components/seo/PageSEO'
+import TurnstileWidget from '../../components/TurnstileWidget'
 import { profile } from '../../content/profile'
 import { useApiAvailability } from '../../hooks/useApiAvailability'
 import {

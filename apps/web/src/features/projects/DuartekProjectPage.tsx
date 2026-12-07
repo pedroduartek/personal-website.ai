@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
-import WebsitePeek from '../../components/WebsitePeek'
 import PageSEO from '../../components/seo/PageSEO'
+import WebsitePeek from '../../components/WebsitePeek'
 import { projects } from '../../content/projects'
 
 const projectHighlights = [
