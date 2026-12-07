@@ -84,6 +84,8 @@ describe('additional page coverage', () => {
     expect(screen.getByText('Backend')).toBeInTheDocument()
     expect(screen.getByText('Infrastructure & DevOps')).toBeInTheDocument()
     expect(screen.getAllByText(/\d+ years?/i).length).toBeGreaterThan(3)
+    expect(screen.getByText('Codex')).toBeInTheDocument()
+    expect(screen.queryByText(/until/i)).not.toBeInTheDocument()
   })
 
   it('renders the CV download and inline preview', () => {

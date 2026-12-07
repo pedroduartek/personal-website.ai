@@ -48,25 +48,15 @@ export default function SkillsPage() {
                 {[...group.skills]
                   .sort((a, b) => a.startDate.localeCompare(b.startDate))
                   .map((skill) => {
-                    const {
-                      years,
-                      text: experienceText,
-                      until,
-                    } = getSkillExperience(skill)
+                    const { years, text: experienceText } =
+                      getSkillExperience(skill)
 
                     return (
                       <div
                         key={skill.name}
-                        className="flex items-center justify-between gap-3"
+                        className="flex items-center justify-between"
                       >
-                        <span className="text-foreground">
-                          {skill.name}
-                          {until && (
-                            <span className="ml-2 text-sm text-foreground-subtle">
-                              until {until}
-                            </span>
-                          )}
-                        </span>
+                        <span className="text-foreground">{skill.name}</span>
                         <span
                           className={`rounded-sm px-2 py-1 text-xs font-medium ${getYearsBadgeColor(years)}`}
                         >
