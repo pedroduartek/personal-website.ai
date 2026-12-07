@@ -1,9 +1,9 @@
-@import 'tailwindcss' source(none);
+@import "tailwindcss" source(none);
 
-@config '../tailwind.config.js';
+@config "../tailwind.config.js";
 
-@source '../index.html';
-@source './';
+@source "../index.html";
+@source "./";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant hover (&:hover);
@@ -14,11 +14,11 @@
 }
 
 @font-face {
-  font-family: 'Space Grotesk';
+  font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 300 700;
   font-display: optional;
-  src: url('/fonts/SpaceGrotesk-variable.woff2') format('woff2');
+  src: url("/fonts/SpaceGrotesk-variable.woff2") format("woff2");
 }
 
 /* Tailwind 3 preflight defaults that Tailwind 4 changed. */
@@ -37,7 +37,7 @@
   }
 
   button:not(:disabled),
-  [role='button']:not(:disabled) {
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
 }
@@ -256,16 +256,16 @@
   }
 
   :where(
-      a,
-      button,
-      input,
-      textarea,
-      select,
-      summary,
-      [role="button"],
-      [role="link"],
-      [tabindex]:not([tabindex="-1"])
-    ) {
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [role="button"],
+    [role="link"],
+    [tabindex]:not([tabindex="-1"])
+  ) {
     @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background;
   }
 }
