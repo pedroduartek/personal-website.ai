@@ -13,13 +13,19 @@ async function sha256Base64(text: string) {
 }
 
 describe('csp', () => {
+  const headers = (
+    JSON.parse(vercelJson) as { headers: { headers: Header[] }[] }
+  ).headers.flatMap((entry) => entry.headers)
+
+  it('csp is enforced, not report-only', () => {
+    expect(headers.some((h) => h.key === 'Content-Security-Policy')).toBe(true)
+    expect(
+      headers.some((h) => h.key === 'Content-Security-Policy-Report-Only'),
+    ).toBe(false)
+  })
+
   it('csp script hash matches the inline theme script', async () => {
-    const config = JSON.parse(vercelJson) as {
-      headers: { headers: Header[] }[]
-    }
-    const header = config.headers
-      .flatMap((entry) => entry.headers)
-      .find((h) => h.key === 'Content-Security-Policy-Report-Only')
+    const header = headers.find((h) => h.key === 'Content-Security-Policy')
     const scriptSrc = header?.value
       .split(';')
       .map((d) => d.trim())
