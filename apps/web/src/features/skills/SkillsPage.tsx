@@ -1,9 +1,6 @@
 import PageSEO from '../../components/seo/PageSEO'
 import { skills } from '../../content/skills'
-import {
-  calculateMonthsFromDate,
-  calculateYearsFromDate,
-} from '../../utils/experience'
+import { getSkillExperience } from '../../utils/experience'
 
 // Ordinal seniority ramp: every level gets its own colour, ordered as a
 // warm->cool spectrum (recent = warm, veteran = cool). The exact value is also
@@ -51,25 +48,25 @@ export default function SkillsPage() {
                 {[...group.skills]
                   .sort((a, b) => a.startDate.localeCompare(b.startDate))
                   .map((skill) => {
-                    const years = calculateYearsFromDate(skill.startDate)
-                    let experienceText: string
-                    if (years >= 1) {
-                      experienceText = years === 1 ? '1 year' : `${years} years`
-                    } else {
-                      const months = Math.max(
-                        1,
-                        calculateMonthsFromDate(skill.startDate),
-                      )
-                      experienceText =
-                        months === 1 ? '1 month' : `${months} months`
-                    }
+                    const {
+                      years,
+                      text: experienceText,
+                      until,
+                    } = getSkillExperience(skill)
 
                     return (
                       <div
                         key={skill.name}
-                        className="flex items-center justify-between"
+                        className="flex items-center justify-between gap-3"
                       >
-                        <span className="text-foreground">{skill.name}</span>
+                        <span className="text-foreground">
+                          {skill.name}
+                          {until && (
+                            <span className="ml-2 text-sm text-foreground-subtle">
+                              until {until}
+                            </span>
+                          )}
+                        </span>
                         <span
                           className={`rounded-sm px-2 py-1 text-xs font-medium ${getYearsBadgeColor(years)}`}
                         >
