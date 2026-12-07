@@ -19,8 +19,8 @@ describe('domain redirect', () => {
   it('sends both .pt hosts to the canonical .com site, keeping the path', () => {
     // The chat API and Turnstile only accept the .com origin.
     expect(ptRedirect).toMatchObject({
-      source: '/:path*',
-      destination: 'https://www.pedroduartek.com/:path*',
+      source: '/(.*)',
+      destination: 'https://www.pedroduartek.com/$1',
       permanent: true,
     })
     const host = new RegExp(`^${ptRedirect?.has?.[0].value}$`)
