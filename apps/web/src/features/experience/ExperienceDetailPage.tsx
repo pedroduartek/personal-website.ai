@@ -106,7 +106,7 @@ export default function ExperienceDetailPage() {
           if (
             tech.length > value.length ||
             (tech.length === value.length &&
-              index < Number.parseInt(key.split('-')[1]))
+              index < Number.parseInt(key.split('-')[1], 10))
           ) {
             uniqueTechs.delete(key)
             uniqueTechs.set(`${tech}-${index}`, tech)
@@ -150,7 +150,7 @@ export default function ExperienceDetailPage() {
             <img
               src={logo}
               alt={`${company} logo`}
-              className="h-16 w-16 rounded object-contain"
+              className="h-16 w-16 rounded-sm object-contain"
             />
           )}
           <div>
@@ -210,7 +210,7 @@ export default function ExperienceDetailPage() {
                 <ul className="space-y-2 text-foreground-muted">
                   {role.description.map((desc) => (
                     <li key={desc} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blue-500" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
                       <span>{desc}</span>
                     </li>
                   ))}

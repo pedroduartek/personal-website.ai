@@ -1,4 +1,4 @@
-import { Suspense, forwardRef, useEffect, useRef, useState } from 'react'
+import { forwardRef, Suspense, useEffect, useRef, useState } from 'react'
 import {
   Link,
   Outlet,
@@ -20,7 +20,7 @@ import {
 import { useTheme } from '../theme/ThemeProvider'
 
 const logo = '/pld_logo_header.webp'
-// Keep this aligned with the HeaderCommandButton `ml-[7.5rem]` class.
+// Keep this aligned with the HeaderCommandButton `ml-30` class.
 const HEADER_COMMAND_BUTTON_OFFSET = 120
 
 const desktopHeaderLinks = [
@@ -221,7 +221,7 @@ function Header({
                   try {
                     if (typeof window !== 'undefined')
                       localStorage.setItem('commandPaletteTipDismissed', '1')
-                  } catch (e) {
+                  } catch {
                     // ignore
                   }
                   onOpenCommandPalette()
@@ -289,7 +289,7 @@ function Header({
         </div>
 
         {isMenuOpen && !headerLayout.showDesktopNav ? (
-          <div className="absolute right-3 top-full z-30 mt-3 w-[min(22rem,calc(100vw-1.5rem))] rounded-[1.5rem] border border-border bg-surface p-3 shadow-xl shadow-slate-950/10 backdrop-blur-sm">
+          <div className="absolute right-3 top-full z-30 mt-3 w-[min(22rem,calc(100vw-1.5rem))] rounded-3xl border border-border bg-surface p-3 shadow-xl shadow-slate-950/10 backdrop-blur-xs">
             <Link
               to="/cv"
               onClick={() => setIsMenuOpen(false)}
@@ -464,7 +464,7 @@ function MobileNavLink({
       className={({ isActive }) =>
         `inline-flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-2xl border px-3 py-3 text-center text-sm font-medium transition-all duration-200 ${
           isActive
-            ? 'border-foreground bg-surface-muted text-foreground shadow-sm shadow-slate-950/5'
+            ? 'border-foreground bg-surface-muted text-foreground shadow-xs shadow-slate-950/5'
             : 'border-transparent bg-surface text-foreground-muted hover:border-border hover:bg-surface-muted hover:text-foreground'
         }`
       }
@@ -498,7 +498,7 @@ const HeaderCommandButton = forwardRef<
       type="button"
       id={measure ? undefined : id}
       onClick={measure ? undefined : onClick}
-      className="ml-[7.5rem] inline-flex w-[18rem] items-center gap-3 rounded-full border border-border bg-surface-muted/90 px-4 py-2.5 text-sm font-medium text-foreground-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground min-[1600px]:w-[21rem]"
+      className="ml-30 inline-flex w-[18rem] items-center gap-3 rounded-full border border-border bg-surface-muted/90 px-4 py-2.5 text-sm font-medium text-foreground-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground min-[1600px]:w-84"
       aria-label={measure ? undefined : 'Open commands'}
     >
       <span className="flex min-w-0 flex-1 items-center gap-2">

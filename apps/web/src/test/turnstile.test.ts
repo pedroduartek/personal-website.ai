@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  TURNSTILE_FLEXIBLE_MIN_WIDTH,
   getTurnstileWidgetSize,
+  TURNSTILE_FLEXIBLE_MIN_WIDTH,
 } from '../utils/turnstile'
 
 describe('turnstile helpers', () => {

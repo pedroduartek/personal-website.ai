@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useState } from 'react'
 import StyledLink from '../../components/StyledLink'
-import TurnstileWidget from '../../components/TurnstileWidget'
 import PageSEO from '../../components/seo/PageSEO'
+import TurnstileWidget from '../../components/TurnstileWidget'
 import { profile } from '../../content/profile'
 import { useApiAvailability } from '../../hooks/useApiAvailability'
 import {
@@ -312,7 +312,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting || !turnstileAvailable}
-                      className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:scale-[1.02] hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-brand/50 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {isSubmitting ? 'Sending...' : 'Send email'}
                     </button>
@@ -325,7 +325,7 @@ export default function ContactPage() {
           <div className="space-y-6">
             <div className="theme-card group p-6 transition-colors hover:border-border-strong">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-surface-muted">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-surface-muted">
                   <svg
                     className="h-6 w-6 text-foreground-muted"
                     fill="none"
@@ -357,7 +357,7 @@ export default function ContactPage() {
 
             <div className="theme-card group p-6 transition-colors hover:border-border-strong">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-linkedin">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-linkedin">
                   <svg
                     className="h-6 w-6 text-white"
                     fill="currentColor"
@@ -386,7 +386,7 @@ export default function ContactPage() {
             {profile.github && (
               <div className="theme-card group p-6 transition-colors hover:border-border-strong">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-surface-muted">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-surface-muted">
                     <svg
                       className="h-6 w-6 text-foreground"
                       fill="currentColor"

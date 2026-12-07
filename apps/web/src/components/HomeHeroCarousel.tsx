@@ -59,81 +59,66 @@ function getSlideTheme(slug: string) {
   switch (slug) {
     case 'personal-website':
       return {
-        shell:
-          'from-sky-500/28 via-cyan-500/12 to-transparent dark:from-sky-500/18 dark:via-cyan-500/8 dark:to-transparent',
-        halo: 'bg-sky-500/12 dark:bg-sky-500/18',
+        shell: 'to-transparent dark:to-transparent',
+        halo: '',
         badge: 'border-sky-500/30 bg-sky-500/10 text-sky-200',
-        mediaFrame:
-          'bg-sky-500/12 dark:bg-sky-500/18 border-sky-400/20 dark:border-sky-400/20',
+        mediaFrame: 'border-sky-400/20 dark:border-sky-400/20',
       }
     case 'home-assistant':
       return {
         shell:
-          'from-emerald-500/28 via-teal-500/12 to-transparent dark:from-emerald-500/20 dark:via-teal-500/10 dark:to-transparent',
-        halo: 'bg-emerald-500/12 dark:bg-emerald-500/18',
+          'to-transparent dark:from-emerald-500/20 dark:via-teal-500/10 dark:to-transparent',
+        halo: '',
         badge: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200',
-        mediaFrame:
-          'bg-emerald-500/12 dark:bg-emerald-500/18 border-emerald-400/20 dark:border-emerald-400/20',
+        mediaFrame: 'border-emerald-400/20 dark:border-emerald-400/20',
       }
     case 'ourivesaria-rinchoa':
       return {
-        shell:
-          'from-rose-400/24 via-amber-300/10 to-transparent dark:from-rose-400/18 dark:via-amber-300/8 dark:to-transparent',
-        halo: 'bg-rose-400/12 dark:bg-rose-400/18',
+        shell: 'via-amber-300/10 to-transparent dark:to-transparent',
+        halo: '',
         badge: 'border-rose-400/30 bg-rose-400/10 text-rose-200',
-        mediaFrame:
-          'bg-rose-400/12 dark:bg-rose-400/16 border-rose-300/20 dark:border-rose-300/20',
+        mediaFrame: 'border-rose-300/20 dark:border-rose-300/20',
       }
     case 'casas-iluminadas':
       return {
         shell:
-          'from-red-500/26 via-amber-400/12 to-transparent dark:from-red-500/20 dark:via-amber-400/10 dark:to-transparent',
-        halo: 'bg-amber-400/12 dark:bg-amber-400/18',
+          'to-transparent dark:from-red-500/20 dark:via-amber-400/10 dark:to-transparent',
+        halo: '',
         badge: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
-        mediaFrame:
-          'bg-red-500/12 dark:bg-red-500/16 border-amber-300/20 dark:border-amber-300/20',
+        mediaFrame: 'border-amber-300/20 dark:border-amber-300/20',
       }
     case 'ai-chat-api':
       return {
-        shell:
-          'from-blue-600/28 via-indigo-500/12 to-transparent dark:from-blue-500/22 dark:via-indigo-500/10 dark:to-transparent',
-        halo: 'bg-blue-500/12 dark:bg-blue-500/18',
+        shell: 'to-transparent dark:via-indigo-500/10 dark:to-transparent',
+        halo: '',
         badge: 'border-blue-500/30 bg-blue-500/10 text-blue-200',
-        mediaFrame:
-          'bg-blue-500/12 dark:bg-blue-500/18 border-blue-400/20 dark:border-blue-400/20',
+        mediaFrame: 'border-blue-400/20 dark:border-blue-400/20',
       }
     case 'ai-chat-feature':
       return {
-        shell:
-          'from-fuchsia-500/24 via-pink-500/10 to-transparent dark:from-fuchsia-500/18 dark:via-pink-500/8 dark:to-transparent',
-        halo: 'bg-fuchsia-400/14 dark:bg-fuchsia-400/18',
+        shell: 'via-pink-500/10 to-transparent dark:to-transparent',
+        halo: '',
         badge: 'border-fuchsia-400/30 bg-fuchsia-400/10 text-fuchsia-200',
-        mediaFrame:
-          'bg-fuchsia-400/12 dark:bg-fuchsia-400/16 border-fuchsia-300/20 dark:border-fuchsia-300/20',
+        mediaFrame: 'border-fuchsia-300/20 dark:border-fuchsia-300/20',
       }
     case 'command-palette':
       return {
-        shell:
-          'from-indigo-500/24 via-slate-500/10 to-transparent dark:from-indigo-500/18 dark:via-slate-500/8 dark:to-transparent',
-        halo: 'bg-indigo-400/14 dark:bg-indigo-400/18',
+        shell: 'via-slate-500/10 to-transparent dark:to-transparent',
+        halo: '',
         badge: 'border-indigo-400/30 bg-indigo-400/10 text-indigo-200',
-        mediaFrame:
-          'bg-indigo-400/12 dark:bg-indigo-400/16 border-indigo-300/20 dark:border-indigo-300/20',
+        mediaFrame: 'border-indigo-300/20 dark:border-indigo-300/20',
       }
     case 'terminal':
       return {
-        shell:
-          'from-amber-500/22 via-orange-500/10 to-transparent dark:from-amber-500/18 dark:via-orange-500/8 dark:to-transparent',
-        halo: 'bg-amber-400/14 dark:bg-amber-400/18',
+        shell: 'via-orange-500/10 to-transparent dark:to-transparent',
+        halo: '',
         badge: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
-        mediaFrame:
-          'bg-amber-400/12 dark:bg-amber-400/16 border-amber-300/20 dark:border-amber-300/20',
+        mediaFrame: 'border-amber-300/20 dark:border-amber-300/20',
       }
     default:
       return {
-        shell:
-          'from-slate-500/24 via-slate-400/10 to-transparent dark:from-slate-400/18 dark:via-slate-500/8 dark:to-transparent',
-        halo: 'bg-slate-500/12 dark:bg-slate-500/18',
+        shell: 'via-slate-400/10 to-transparent dark:to-transparent',
+        halo: '',
         badge: 'border-border bg-surface-muted text-foreground-muted',
         mediaFrame: 'bg-surface-strong/75 border-white/10',
       }
@@ -301,7 +286,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
       ? 'animate-carousel-slide-in-forward'
       : 'animate-carousel-slide-in-backward'
   const cardClasses =
-    'group relative flex h-[31rem] overflow-hidden rounded-[2rem] border border-border bg-surface shadow-[0_24px_80px_rgba(15,23,42,0.18)] transition-transform duration-300 hover:-translate-y-1 md:h-[35rem]'
+    'group relative flex h-124 overflow-hidden rounded-4xl border border-border bg-surface shadow-[0_24px_80px_rgba(15,23,42,0.18)] transition-transform duration-300 hover:-translate-y-1 md:h-140'
   const ctaLabel = activeSlide.opensCommandPalette
     ? 'Try Command Palette'
     : activeSlide.opensTerminalWindow
@@ -423,7 +408,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
           aria-label={`Open ${activeSlide.title}`}
         >
           <div
-            className={`absolute inset-0 bg-gradient-to-br ${theme.shell}`}
+            className={`absolute inset-0 bg-linear-to-br ${theme.shell}`}
             aria-hidden="true"
           />
           <div
@@ -436,12 +421,12 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
               data-testid="carousel-media-panel"
               className={`${
                 usesCompactMobileLayout
-                  ? 'hidden h-[17rem] flex-1 overflow-hidden px-6 py-6 sm:flex md:h-[19rem] md:px-8 md:py-8'
-                  : 'flex h-[17rem] flex-1 overflow-hidden px-6 py-6 md:h-[19rem] md:px-8 md:py-8'
+                  ? 'hidden h-68 flex-1 overflow-hidden px-6 py-6 sm:flex md:h-76 md:px-8 md:py-8'
+                  : 'flex h-68 flex-1 overflow-hidden px-6 py-6 md:h-76 md:px-8 md:py-8'
               }`}
             >
               <div
-                className={`flex h-full w-full items-center justify-center overflow-hidden rounded-[1.5rem] border shadow-[0_18px_45px_rgba(15,23,42,0.26)] ${theme.mediaFrame} ${
+                className={`flex h-full w-full items-center justify-center overflow-hidden rounded-3xl border shadow-[0_18px_45px_rgba(15,23,42,0.26)] ${theme.mediaFrame} ${
                   isContainedMedia && !usesTerminalPreview && !usesChatPreview
                     ? 'p-5 md:p-6'
                     : ''
@@ -491,7 +476,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
                           {activeSlide.preview?.title}
                         </div>
                       </div>
-                      <div className="rounded-full border border-fuchsia-400/30 bg-fuchsia-400/12 px-2.5 py-1 text-[11px] font-medium text-fuchsia-700 dark:text-fuchsia-200">
+                      <div className="rounded-full border border-fuchsia-400/30 px-2.5 py-1 text-[11px] font-medium text-fuchsia-700 dark:text-fuchsia-200">
                         {activeSlide.preview?.status}
                       </div>
                     </div>
@@ -501,16 +486,16 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
                         {activeSlide.preview?.lines[0]}
                       </div>
 
-                      <div className="max-w-[88%] rounded-2xl rounded-bl-md border border-white/20 bg-white/75 px-4 py-2.5 text-slate-700 shadow-lg shadow-slate-900/8 backdrop-blur-sm dark:bg-white/10 dark:text-slate-100">
+                      <div className="max-w-[88%] rounded-2xl rounded-bl-md border border-white/20 bg-white/75 px-4 py-2.5 text-slate-700 shadow-lg backdrop-blur-xs dark:bg-white/10 dark:text-slate-100">
                         {activeSlide.preview?.lines[1]}
                       </div>
 
-                      <div className="max-w-[76%] rounded-2xl rounded-bl-md border border-fuchsia-300/20 bg-fuchsia-400/10 px-4 py-2 text-slate-700 shadow-lg shadow-fuchsia-950/5 backdrop-blur-sm dark:bg-fuchsia-400/8 dark:text-slate-100">
+                      <div className="max-w-[76%] rounded-2xl rounded-bl-md border border-fuchsia-300/20 bg-fuchsia-400/10 px-4 py-2 text-slate-700 shadow-lg shadow-fuchsia-950/5 backdrop-blur-xs dark:text-slate-100">
                         {activeSlide.preview?.lines[2]}
                       </div>
                     </div>
 
-                    <div className="mt-3 rounded-2xl border border-white/15 bg-white/55 px-4 py-2.5 text-left text-[11px] leading-5 text-slate-600 backdrop-blur-sm dark:bg-white/8 dark:text-slate-200/80 md:text-xs">
+                    <div className="mt-3 rounded-2xl border border-white/15 bg-white/55 px-4 py-2.5 text-left text-[11px] leading-5 text-slate-600 backdrop-blur-xs dark:text-slate-200/80 md:text-xs/4">
                       {activeSlide.preview?.footer}
                     </div>
                   </div>
@@ -537,7 +522,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
             </div>
 
             <div
-              className={`relative z-10 flex flex-1 flex-col bg-gradient-to-t from-overlay/90 to-overlay/70 px-6 py-6 text-white md:px-8 md:py-7 ${
+              className={`relative z-10 flex flex-1 flex-col bg-linear-to-t from-overlay/90 to-overlay/70 px-6 py-6 text-white md:px-8 md:py-7 ${
                 usesCompactMobileLayout
                   ? 'sm:border-t sm:border-white/10'
                   : 'border-t border-white/10'
@@ -549,7 +534,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
                 {activeContent.eyebrow}
               </div>
 
-              <h2 className="mb-3 text-left text-2xl font-bold leading-tight text-white md:text-3xl">
+              <h2 className="mb-3 text-left text-2xl font-bold leading-tight text-white md:text-3xl/9">
                 {activeSlide.title}
               </h2>
               <p className="mb-5 max-w-xl text-left text-sm leading-6 text-slate-200 md:text-base">
@@ -560,7 +545,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
                 {techPreview.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-3 py-1.5 text-xs text-slate-100 backdrop-blur-sm"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-100 backdrop-blur-xs"
                   >
                     <TechIcon tech={tech} className="h-5 w-5" />
                     <span>{tech}</span>
@@ -587,7 +572,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
           className={`${cardClasses} ${slideTransitionClass}`}
         >
           <div
-            className={`absolute inset-0 bg-gradient-to-br ${theme.shell}`}
+            className={`absolute inset-0 bg-linear-to-br ${theme.shell}`}
             aria-hidden="true"
           />
           <div
@@ -600,12 +585,12 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
               data-testid="carousel-media-panel"
               className={`${
                 usesCompactMobileLayout
-                  ? 'hidden h-[17rem] flex-1 overflow-hidden px-6 py-6 sm:flex md:h-[19rem] md:px-8 md:py-8'
-                  : 'flex h-[17rem] flex-1 overflow-hidden px-6 py-6 md:h-[19rem] md:px-8 md:py-8'
+                  ? 'hidden h-68 flex-1 overflow-hidden px-6 py-6 sm:flex md:h-76 md:px-8 md:py-8'
+                  : 'flex h-68 flex-1 overflow-hidden px-6 py-6 md:h-76 md:px-8 md:py-8'
               }`}
             >
               <div
-                className={`flex h-full w-full items-center justify-center overflow-hidden rounded-[1.5rem] border shadow-[0_18px_45px_rgba(15,23,42,0.26)] ${theme.mediaFrame} ${
+                className={`flex h-full w-full items-center justify-center overflow-hidden rounded-3xl border shadow-[0_18px_45px_rgba(15,23,42,0.26)] ${theme.mediaFrame} ${
                   isContainedMedia && !usesTerminalPreview && !usesChatPreview
                     ? 'p-5 md:p-6'
                     : ''
@@ -669,7 +654,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
             </div>
 
             <div
-              className={`relative z-10 flex flex-1 flex-col bg-gradient-to-t from-overlay/90 to-overlay/70 px-6 py-6 text-white md:px-8 md:py-7 ${
+              className={`relative z-10 flex flex-1 flex-col bg-linear-to-t from-overlay/90 to-overlay/70 px-6 py-6 text-white md:px-8 md:py-7 ${
                 usesCompactMobileLayout
                   ? 'sm:border-t sm:border-white/10'
                   : 'border-t border-white/10'
@@ -681,7 +666,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
                 {activeContent.eyebrow}
               </div>
 
-              <h2 className="mb-3 text-2xl font-bold leading-tight text-white md:text-3xl">
+              <h2 className="mb-3 text-2xl font-bold leading-tight text-white md:text-3xl/9">
                 {activeSlide.title}
               </h2>
               <p className="mb-5 max-w-xl text-sm leading-6 text-slate-200 md:text-base">
@@ -692,7 +677,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
                 {techPreview.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-3 py-1.5 text-xs text-slate-100 backdrop-blur-sm"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-100 backdrop-blur-xs"
                   >
                     <TechIcon tech={tech} className="h-5 w-5" />
                     <span>{tech}</span>

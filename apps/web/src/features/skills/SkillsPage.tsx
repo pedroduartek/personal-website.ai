@@ -71,7 +71,7 @@ export default function SkillsPage() {
                       >
                         <span className="text-foreground">{skill.name}</span>
                         <span
-                          className={`rounded px-2 py-1 text-xs font-medium ${getYearsBadgeColor(years)}`}
+                          className={`rounded-sm px-2 py-1 text-xs font-medium ${getYearsBadgeColor(years)}`}
                         >
                           {experienceText}
                         </span>

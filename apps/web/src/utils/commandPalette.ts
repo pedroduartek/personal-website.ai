@@ -8,7 +8,7 @@ export function markCommandPaletteUsed() {
   try {
     localStorage.setItem('commandPaletteUsed', '1')
     localStorage.setItem('commandPaletteTipDismissed', '1')
-  } catch (error) {
+  } catch (_error) {
     // ignore
   }
 }

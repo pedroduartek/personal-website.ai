@@ -55,7 +55,7 @@ export default function ExperiencePage() {
           if (
             tech.length > value.length ||
             (tech.length === value.length &&
-              index < Number.parseInt(key.split('-')[1]))
+              index < Number.parseInt(key.split('-')[1], 10))
           ) {
             uniqueTechs.delete(key)
             uniqueTechs.set(`${tech}-${index}`, tech)
@@ -147,7 +147,7 @@ export default function ExperiencePage() {
             style={{ width: leftWidth }}
           >
             <div
-              className="absolute top-0 bottom-0 bg-gradient-to-b from-blue-500/80 to-blue-900/40 rounded-full"
+              className="absolute top-0 bottom-0 bg-linear-to-b from-blue-500/80 to-blue-900/40 rounded-full"
               style={{
                 left: Math.max(0, Math.round(leftWidth / 2) - 1),
                 width: 2,
@@ -156,7 +156,7 @@ export default function ExperiencePage() {
             <span
               aria-hidden
               style={{ left: Math.max(0, Math.round(leftWidth / 2)) }}
-              className="absolute -top-3 z-20 inline-flex -translate-x-1/2 animate-recording items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-blue-500 px-3 py-0.5 text-xs font-semibold text-white shadow-sm ring-1 ring-blue-900/40"
+              className="absolute -top-3 z-20 inline-flex -translate-x-1/2 animate-recording items-center justify-center rounded-full bg-linear-to-r from-blue-600 to-blue-500 px-3 py-0.5 text-xs font-semibold text-white shadow-xs ring-1 ring-blue-900/40"
             >
               Now
             </span>
@@ -193,7 +193,7 @@ export default function ExperiencePage() {
                           alt={`${company} logo`}
                           loading="lazy"
                           decoding="async"
-                          className="h-12 w-12 rounded object-contain"
+                          className="h-12 w-12 rounded-sm object-contain"
                         />
                       )}
                       <h2 className="text-xl font-bold text-foreground md:text-2xl">

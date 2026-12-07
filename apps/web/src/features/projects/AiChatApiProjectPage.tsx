@@ -98,7 +98,7 @@ export default function AiChatApiProjectPage() {
             <div className="space-y-3">
               <div className="theme-card p-4">
                 <p>
-                  <span className="inline-block rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
+                  <span className="inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                     POST /chat
                   </span>{' '}
                   Accepts a user message, injects knowledge-base context into
@@ -109,7 +109,7 @@ export default function AiChatApiProjectPage() {
 
               <div className="theme-card p-4">
                 <p>
-                  <span className="inline-block rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
+                  <span className="inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                     POST /chat/stream
                   </span>{' '}
                   Same flow but streams tokens back over Server-Sent Events for
@@ -119,7 +119,7 @@ export default function AiChatApiProjectPage() {
 
               <div className="theme-card p-4">
                 <p>
-                  <span className="inline-block rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
+                  <span className="inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                     GET /health
                   </span>{' '}
                   Readiness probe for the container orchestration layer.
@@ -128,7 +128,7 @@ export default function AiChatApiProjectPage() {
 
               <div className="theme-card p-4">
                 <p>
-                  <span className="inline-block rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
+                  <span className="inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                     POST /email
                   </span>{' '}
                   Accepts structured contact-form payloads, verifies a
