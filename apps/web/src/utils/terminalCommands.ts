@@ -7,6 +7,7 @@ import { skills } from '../content/skills'
 import type { Profile } from '../content/types'
 import myselfUrl from '../images/myself.webp'
 import { CHAT_API_URL, postJson, readApiError } from './apiClient'
+import { type ChatHistoryItem, HISTORY_MESSAGES } from './chatStream'
 import { getSkillExperience } from './experience'
 
 async function imageToAscii(url: string, charsWide?: number) {
@@ -139,7 +140,12 @@ async function imageToAscii(url: string, charsWide?: number) {
   }
 }
 
-type RunOptions = { apiAvailable?: boolean; profile?: Partial<Profile> }
+type RunOptions = {
+  apiAvailable?: boolean
+  profile?: Partial<Profile>
+  /** The chat so far. Each answered question is added to it. */
+  chatHistory?: ChatHistoryItem[]
+}
 
 type ExperienceGroup = {
   company: string
@@ -1008,7 +1014,14 @@ export async function runCommand(
     if (!message) return ['Usage: chat <message>']
 
     try {
-      const res = await postJson(CHAT_API_URL, { message }, 2)
+      const res = await postJson(
+        CHAT_API_URL,
+        {
+          message,
+          history: (_opts.chatHistory ?? []).slice(-HISTORY_MESSAGES),
+        },
+        2,
+      )
 
       if (!res.ok) {
         try {
@@ -1034,6 +1047,10 @@ export async function runCommand(
               JSON.stringify(data))
             : String(data)
 
+      _opts.chatHistory?.push(
+        { role: 'user', content: message },
+        { role: 'assistant', content: String(reply) },
+      )
       return String(reply).split('\n')
     } catch (err) {
       try {

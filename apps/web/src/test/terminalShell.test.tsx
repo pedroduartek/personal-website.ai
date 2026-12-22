@@ -276,6 +276,55 @@ describe('TerminalShell email command', () => {
     })
   })
 
+  it('remembers the chat until clear, without interrupted questions', async () => {
+    const user = userEvent.setup()
+    const chatBodies: { message: string; history: unknown[] }[] = []
+    let finishLate: (() => void) | undefined
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== 'POST') return new Response(null, { status: 200 })
+        const body = JSON.parse(String(init.body))
+        chatBodies.push(body)
+        if (body.message === 'late') {
+          await new Promise<void>((resolve) => {
+            finishLate = resolve
+          })
+        }
+        return Response.json({ answer: `Answer to ${body.message}` })
+      }),
+    )
+    renderTerminalShell()
+    const ask = async (command: string) => {
+      const input = await screen.findByRole('textbox')
+      await waitFor(() => expect(input).toBeEnabled())
+      await user.type(input, `${command}{enter}`)
+    }
+
+    await ask('chat one')
+    await screen.findByText('Answer to one')
+    await ask('chat')
+    await ask('late')
+    await waitFor(() => expect(finishLate).toBeDefined())
+    fireEvent.keyDown(document, { key: 'c', ctrlKey: true })
+    fireEvent.keyDown(document, { key: 'c', ctrlKey: true })
+    finishLate?.()
+
+    await ask('chat')
+    await ask('two')
+    await screen.findByText('Answer to two')
+    const first = [
+      { role: 'user', content: 'one' },
+      { role: 'assistant', content: 'Answer to one' },
+    ]
+    expect(chatBodies.map((body) => body.history)).toEqual([[], first, first])
+
+    await ask('clear')
+    await ask('three')
+    await screen.findByText('Answer to three')
+    expect(chatBodies.at(-1)?.history).toEqual([])
+  })
+
   it('does not enter chat mode when the chat API health check fails', async () => {
     const user = userEvent.setup()
 

@@ -6,6 +6,7 @@ import {
   ensureApiAvailability,
   useApiAvailability,
 } from '../hooks/useApiAvailability'
+import type { ChatHistoryItem } from '../utils/chatStream'
 import {
   type ContactEmailValues,
   isContactEmailRateLimited,
@@ -103,6 +104,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [chatMode, setChatMode] = useState(false)
+  const chatHistoryRef = useRef<ChatHistoryItem[]>([])
   const [chatAwaiting, setChatAwaiting] = useState(false)
   const [commandBusy, setCommandBusy] = useState(false)
   const [emailComposer, setEmailComposer] = useState<EmailComposerState | null>(
@@ -237,6 +239,8 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
     if (activeExecution) {
       activeExecution.interrupted = true
       activeExecutionRef.current = null
+      // A late answer is not shown, so it goes to the old list and is forgotten.
+      chatHistoryRef.current = [...chatHistoryRef.current]
       setCommandBusy(false)
       setChatAwaiting(false)
       setEmailSending(false)
@@ -750,6 +754,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
 
     if (cmd === 'clear') {
       setLines([])
+      chatHistoryRef.current = []
       return
     }
 
@@ -826,7 +831,10 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
       const execution = beginExecution('chat')
       setChatAwaiting(true)
       try {
-        const chatOut = await runCommand(`chat ${cmd}`, { profile })
+        const chatOut = await runCommand(`chat ${cmd}`, {
+          profile,
+          chatHistory: chatHistoryRef.current,
+        })
         if (execution.interrupted) {
           return
         }
@@ -929,6 +937,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
       const out = await runCommand(cmd, {
         apiAvailable: apiFeatureAvailable,
         profile,
+        chatHistory: chatHistoryRef.current,
       })
       if (execution.interrupted) {
         return
