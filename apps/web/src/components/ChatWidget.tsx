@@ -202,9 +202,9 @@ export default function ChatWidget() {
   // Focus input when opening
   useEffect(() => {
     // Only autofocus on desktop; on mobile let the user tap the input explicitly
-    if (open && isDesktop()) {
-      setTimeout(() => inputRef.current?.focus(), 50)
-    }
+    if (!open || !isDesktop()) return
+    const timer = setTimeout(() => inputRef.current?.focus(), 50)
+    return () => clearTimeout(timer)
   }, [open, isDesktop])
 
   // Keep drawer mounted briefly when closing to allow exit animation

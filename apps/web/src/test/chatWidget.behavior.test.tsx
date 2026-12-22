@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -174,6 +174,14 @@ describe('ChatWidget behavior', () => {
     await waitFor(() =>
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
     )
+    expect(screen.getByRole('button', { name: /open chat/i })).toHaveFocus()
+  })
+
+  it('keeps the focus on the button when closed right after opening', async () => {
+    renderWidget()
+    fireEvent.click(screen.getByRole('button', { name: /open chat/i }))
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+    await new Promise((resolve) => setTimeout(resolve, 100))
     expect(screen.getByRole('button', { name: /open chat/i })).toHaveFocus()
   })
 
