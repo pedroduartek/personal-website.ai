@@ -182,7 +182,7 @@ describe('HomePage hero carousel', () => {
     ).toHaveAttribute('href', '/projects/ai-chat-api')
     expect(
       within(carousel).getByRole('img', {
-        name: /Screenshot of the Ollama AI Chat API slide on the website/i,
+        name: /Screenshot of the AI Chat API slide on the website/i,
       }),
     ).toBeInTheDocument()
   })

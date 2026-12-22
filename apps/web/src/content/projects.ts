@@ -149,34 +149,30 @@ function getProjects(): Project[] {
       slug: 'ai-chat-api',
       title: 'AI Chat API',
       description:
-        'Self-hosted backend that powers the conversational assistant and Turnstile-protected email delivery for pedroduartek.com, using Ollama and a local knowledge base to keep responses grounded.',
+        'Serverless backend that powers the conversational assistant and Turnstile-protected email delivery for pedroduartek.com, running Llama 3.1 on Cloudflare Workers AI with a small knowledge base to keep responses grounded.',
       problem:
-        'I wanted the website assistant to answer from my real background, not from generic model guesses, while keeping cost, privacy, and operational control in my own hands. That meant building a focused backend I could run myself, understand end to end, and extend as the website needed more backend capability.',
+        'I wanted the website assistant to answer from my real background, not from generic model guesses. The first version was a self-hosted .NET API with Ollama on a VPS. It worked, but it meant paying for and looking after a server just for a personal website.',
       approach:
-        'I built a compact ASP.NET Core API around a local Llama model via Ollama, a structured knowledge base, and guardrails that favor reliable answers over impressive but risky ones. On top of chat itself, I added streaming responses, Turnstile-verified email delivery, health checks, rate limiting, structured logging, containerized deployment, and keep-warm behavior so the service is practical for a real public website rather than just a prototype.',
+        'I rewrote it as a small TypeScript Cloudflare Worker that calls Llama 3.1 8B on Workers AI. It kept the same endpoints, knowledge base and guardrails, so the website did not change. Streaming responses, Turnstile-verified email delivery, exact rate limits per visitor and structured logging are all there, it fits in the free plan, and a deploy is one command. Answers are faster and better than with the 1B model the server could run.',
       technologies: [
-        'C#',
-        '.NET 10',
-        'Ollama',
-        'Llama 3.2',
-        'ASP.NET Core',
-        'Docker Compose',
-        'Caddy',
-        'Polly',
-        'Serilog',
-        'MailKit',
-        'xUnit',
+        'TypeScript',
+        'Cloudflare Workers',
+        'Workers AI',
+        'Llama 3.1',
+        'Durable Objects',
+        'Cloudflare Turnstile',
+        'Vitest',
       ],
       links: {
         github: 'https://github.com/pedroduartek/ai-chat-api',
       },
       homeHero: {
-        eyebrow: 'Self-hosted AI backend',
+        eyebrow: 'Serverless AI backend',
         summary:
-          'An ASP.NET Core API that keeps responses grounded with a local knowledge base, streams answers, and protects the contact flow with Turnstile verification.',
+          'A Cloudflare Worker that keeps responses grounded with a small knowledge base, streams answers, and protects the contact flow with Turnstile verification.',
         media: {
           src: ollamaSlidePreview,
-          alt: 'Screenshot of the Ollama AI Chat API slide on the website',
+          alt: 'Screenshot of the AI Chat API slide on the website',
           fit: 'cover',
           objectPosition: 'center',
         },

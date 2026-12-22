@@ -9,7 +9,7 @@ export default function AiChatApiProjectPage() {
   return (
     <>
       <PageSEO
-        title={`${project.title} - Self-hosted Conversational AI`}
+        title={`${project.title} - Serverless Conversational AI`}
         description={project.description}
         url={
           typeof window !== 'undefined'
@@ -74,12 +74,11 @@ export default function AiChatApiProjectPage() {
               Motivation
             </h2>
             <p className="mb-4">
-              Rather than relying on third-party AI services (and their costs,
-              rate limits, and data-privacy trade-offs), I wanted full ownership
-              of the inference pipeline. The goal was to ship a production-grade
-              API that runs entirely on a single VPS, model included, while
-              following the same engineering standards I apply to professional
-              backend systems.
+              I wanted an assistant that answers from my real background. The
+              first version was a self-hosted .NET API with Ollama on a single
+              VPS. It worked, but it meant paying for and looking after a server
+              just for a personal website, so I rewrote it as a Cloudflare
+              Worker that runs in the free plan.
             </p>
           </section>
 
@@ -89,10 +88,10 @@ export default function AiChatApiProjectPage() {
               What It Does
             </h2>
             <p className="mb-4">
-              Every response is grounded in a local knowledge base that contains
+              Every response is grounded in a small knowledge base that contains
               structured facts about my career, skills, projects, and contact
-              info. If the model can't answer from the knowledge base, it says
-              so explicitly instead of guessing.
+              info. If the model can't answer from it, it says so explicitly
+              instead of guessing.
             </p>
 
             <div className="space-y-3">
@@ -101,9 +100,8 @@ export default function AiChatApiProjectPage() {
                   <span className="inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                     POST /chat
                   </span>{' '}
-                  Accepts a user message, injects knowledge-base context into
-                  the prompt, calls Llama 3 via Ollama, and returns a JSON
-                  answer.
+                  Accepts a user message, adds the knowledge base to the prompt,
+                  calls Llama 3.1 on Workers AI, and returns a JSON answer.
                 </p>
               </div>
 
@@ -122,7 +120,8 @@ export default function AiChatApiProjectPage() {
                   <span className="inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                     GET /health
                   </span>{' '}
-                  Readiness probe for the container orchestration layer.
+                  Readiness check used by the website and by my production
+                  monitor.
                 </p>
               </div>
 
@@ -147,12 +146,11 @@ export default function AiChatApiProjectPage() {
             <div className="grid gap-4 md:grid-cols-2">
               <div className="theme-card p-5">
                 <h3 className="mb-2 text-lg font-semibold text-foreground">
-                  Clean layered design
+                  Small by design
                 </h3>
                 <p className="text-sm text-foreground-muted">
-                  Controllers, Services, and Infrastructure layers with
-                  dependency injection and interface-defined boundaries for easy
-                  testing and extensibility.
+                  One Worker with a module per job: chat, email, rate limits,
+                  and logging. No framework, and a single runtime dependency.
                 </p>
               </div>
 
@@ -161,9 +159,9 @@ export default function AiChatApiProjectPage() {
                   Knowledge-base augmentation
                 </h3>
                 <p className="text-sm text-foreground-muted">
-                  The system prompt is dynamically composed at request time from
-                  a small, file-backed knowledge base so the model receives
-                  targeted context without fine-tuning.
+                  The system prompt includes a small set of facts kept in the
+                  repository, so the model receives the right context without
+                  fine-tuning.
                 </p>
               </div>
 
@@ -172,7 +170,7 @@ export default function AiChatApiProjectPage() {
                   Streaming support
                 </h3>
                 <p className="text-sm text-foreground-muted">
-                  The streaming endpoint re-emits Ollama tokens as SSE events,
+                  The streaming endpoint re-emits model tokens as SSE events,
                   keeping memory usage low and time-to-first-token fast.
                 </p>
               </div>
@@ -182,10 +180,10 @@ export default function AiChatApiProjectPage() {
                   Resilience
                 </h3>
                 <p className="text-sm text-foreground-muted">
-                  Endpoint-specific IP rate limits, Cloudflare Turnstile on the
-                  email path, exponential-backoff retries via Polly, and
-                  structured logging with Serilog and optional Grafana/Loki
-                  integration.
+                  Exact rate limits per visitor with a Durable Object,
+                  Cloudflare Turnstile on the email path, a clear message when
+                  the free daily allocation runs out, and structured logs in
+                  Grafana Loki.
                 </p>
               </div>
             </div>
@@ -197,12 +195,11 @@ export default function AiChatApiProjectPage() {
               Infrastructure
             </h2>
             <p className="mb-4">
-              Ships with Docker Compose manifests for both development and
-              production. The development compose is intended for local testing
-              (and may expose Ollama for debugging), while the production
-              compose runs a three-service stack (API, Ollama, Caddy) with
-              Ollama kept on an internal network and automatic TLS via Caddy.
-              Model weights are persisted via a Docker volume.
+              Runs on Cloudflare Workers, with the model on Workers AI, so there
+              is no server, container, or certificate to maintain. A deploy is
+              one command, which runs the type checks and tests first. The .NET
+              version is still available in the repository at the dotnet-ollama
+              tag.
             </p>
           </section>
 
@@ -213,10 +210,10 @@ export default function AiChatApiProjectPage() {
             </h2>
             <div className="theme-card p-6">
               <p className="text-foreground-muted">
-                Unit tests cover the service layer, response parser, and
-                controller using in-memory fakes. No running model or HTTP
-                server is required, keeping the test suite fast and
-                deterministic.
+                Tests run inside the Workers runtime and cover every endpoint,
+                the answer cleanup, the rate limits, and the email delivery,
+                with a fake model and a fake mail server. That keeps the suite
+                fast and deterministic.
               </p>
             </div>
           </section>
