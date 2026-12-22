@@ -2,10 +2,7 @@ import { useCallback } from 'react'
 import { useNavigate } from 'react-router'
 
 type StyledLinkVariant =
-  | 'card'
-  | 'inline-underline'
-  | 'inline-accent'
-  | 'inline-chip'
+  'card' | 'inline-underline' | 'inline-accent' | 'inline-chip'
 
 type Props = {
   href?: string
