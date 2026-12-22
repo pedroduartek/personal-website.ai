@@ -57,6 +57,7 @@ export default function ChatWidget() {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const returnFocus = useRef(false)
   const conversation = useRef(0)
   const [partial, setPartial] = useState('')
   const [awaitingReply, setAwaitingReply] = useState(false)
@@ -173,10 +174,16 @@ export default function ChatWidget() {
   }
 
   function close() {
+    returnFocus.current = true
     setOpen(false)
-    // The button is only on the page again after this render.
-    setTimeout(() => buttonRef.current?.focus(), 0)
   }
+
+  // The button is only on the page again once the chat is closed.
+  useEffect(() => {
+    if (open || !returnFocus.current) return
+    returnFocus.current = false
+    buttonRef.current?.focus()
+  }, [open])
 
   useEffect(() => {
     try {
