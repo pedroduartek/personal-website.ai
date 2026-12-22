@@ -131,4 +131,17 @@ describe('project pages', () => {
       screen.getByRole('link', { name: /view repository on github/i }),
     ).toHaveAttribute('href', 'https://github.com/pedroduartek/finplan')
   })
+
+  it('shows how a project changed, with the images of before and now', () => {
+    render(
+      <MemoryRouter>
+        <HomeAssistantProjectPage />
+      </MemoryRouter>,
+    )
+    expect(
+      screen.getByRole('heading', { name: 'How It Changed' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Before')).toBeInTheDocument()
+    expect(screen.getByText('Now')).toBeInTheDocument()
+  })
 })

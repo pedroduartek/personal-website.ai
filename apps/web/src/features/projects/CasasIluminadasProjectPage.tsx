@@ -1,9 +1,12 @@
 import { Link } from 'react-router'
 import GithubButton from '../../components/GithubButton'
+import ProjectHistory from '../../components/ProjectHistory'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'
 import houseScreen from '../../images/casas_iluminadas_casa.webp'
 import homeScreen from '../../images/casas_iluminadas_home.webp'
+import firstHomeScreen from '../../images/casas_iluminadas_home_first.webp'
+import homeTop from '../../images/casas_iluminadas_home_top.webp'
 import listScreen from '../../images/casas_iluminadas_lista.webp'
 import mapScreen from '../../images/casas_iluminadas_mapa.webp'
 
@@ -244,6 +247,20 @@ export default function CasasIluminadasProjectPage() {
               settings.
             </p>
           </section>
+
+          <ProjectHistory
+            history={project.history}
+            comparison={{
+              before: {
+                src: firstHomeScreen,
+                alt: 'First homepage, still called Casas de Natal',
+              },
+              after: {
+                src: homeTop,
+                alt: 'Casas Iluminadas homepage today',
+              },
+            }}
+          />
         </div>
       </div>
     </>

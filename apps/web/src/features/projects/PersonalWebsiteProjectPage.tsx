@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import GithubButton from '../../components/GithubButton'
+import ProjectHistory from '../../components/ProjectHistory'
 import StyledLink from '../../components/StyledLink'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'
@@ -181,6 +182,8 @@ export default function PersonalWebsiteProjectPage() {
               </div>
             </div>
           </section>
+
+          <ProjectHistory history={project.history} />
         </div>
       </div>
     </>

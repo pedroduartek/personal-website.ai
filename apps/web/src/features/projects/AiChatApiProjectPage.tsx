@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import GithubButton from '../../components/GithubButton'
+import ProjectHistory from '../../components/ProjectHistory'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'
 
@@ -160,8 +161,8 @@ export default function AiChatApiProjectPage() {
                   Knowledge-base augmentation
                 </h3>
                 <p className="text-sm text-foreground-muted">
-                  The system prompt includes a small set of facts kept in the
-                  repository, so the model receives the right context without
+                  The system prompt includes facts built from the content of
+                  this website, so the model receives the right context without
                   fine-tuning.
                 </p>
               </div>
@@ -218,6 +219,8 @@ export default function AiChatApiProjectPage() {
               </p>
             </div>
           </section>
+
+          <ProjectHistory history={project.history} />
         </div>
       </div>
     </>

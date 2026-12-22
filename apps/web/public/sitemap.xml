@@ -46,6 +46,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.pedroduartek.com/projects/off-work</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.pedroduartek.com/projects/finplan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
