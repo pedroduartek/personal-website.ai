@@ -88,7 +88,7 @@ export const terminalHeroSlide: HomeHeroFeatureSlide = {
 export const aiChatHeroSlide: HomeHeroFeatureSlide = {
   slug: 'ai-chat-feature',
   title: 'AI Chat Assistant',
-  technologies: ['Cloudflare Workers', 'Llama 3.1'],
+  technologies: ['Cloudflare Workers', 'Gemma 4'],
   href: '/projects/personal-website',
   customMedia: 'chat',
   opensChatWidget: true,

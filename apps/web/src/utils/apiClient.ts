@@ -1,5 +1,6 @@
 const RETRYABLE_STATUS_CODES = new Set([408, 500, 502, 503, 504])
 export const CHAT_API_URL = 'https://api.pedroduartek.com/chat'
+export const CHAT_STREAM_API_URL = 'https://api.pedroduartek.com/chat/stream'
 export const CHAT_API_HEALTH_URL = 'https://api.pedroduartek.com/health'
 
 function sleep(ms: number) {

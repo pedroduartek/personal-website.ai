@@ -1,13 +1,38 @@
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
 import { useChatAvailability } from '../hooks/useChatAvailability'
-import ollamaIcon from '../images/ollama.png'
-import { CHAT_API_URL, postJson, readApiError } from '../utils/apiClient'
+import { askChat, ChatError, type ChatHistoryItem } from '../utils/chatStream'
 import { OPEN_CHAT_WIDGET_EVENT } from '../utils/chatWidget'
+import ChatText from './ChatText'
 import ThinkingIndicator from './ThinkingIndicator'
 
-type Message = { id: number; text: string; from: 'user' | 'bot' }
+type Message = {
+  id: number
+  text: string
+  from: 'user' | 'bot'
+  /** Not an answer, so it is not sent back as conversation history. */
+  error?: boolean
+}
+
+const STORAGE_KEY = 'chat-messages'
+const HISTORY_MESSAGES = 6
+const UNAVAILABLE =
+  'Sorry, the chat service is unavailable right now. Please try again later.'
+const SUGGESTIONS = [
+  'What does Pedro do at Enhesa?',
+  'Which projects has he built?',
+  'What is his experience with Kafka?',
+  'How can I contact him?',
+]
+
+function loadMessages(): Message[] {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? '[]')
+    return Array.isArray(stored) ? stored : []
+  } catch {
+    return []
+  }
+}
 
 let hasPlayedChatBounceThisPage = false
 
@@ -16,8 +41,8 @@ const MIN_WIDTH = 320
 const MIN_HEIGHT = 300
 const MAX_WIDTH = 800
 const MAX_HEIGHT = 800
-const DEFAULT_WIDTH = 320
-const DEFAULT_HEIGHT = 340
+const DEFAULT_WIDTH = 380
+const DEFAULT_HEIGHT = 500
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false)
@@ -28,9 +53,13 @@ export default function ChatWidget() {
   // keep drawer mounted during exit animation
   const [renderDrawer, setRenderDrawer] = useState(open)
   const apiHealthy = useChatAvailability()
-  const [messages, setMessages] = useState<Message[]>([])
+  const [messages, setMessages] = useState<Message[]>(loadMessages)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
+  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const returnFocus = useRef(false)
+  const conversation = useRef(0)
+  const [partial, setPartial] = useState('')
   const [awaitingReply, setAwaitingReply] = useState(false)
   const [showNote, setShowNote] = useState(true)
 
@@ -96,163 +125,73 @@ export default function ChatWidget() {
     [chatSize, isDesktop],
   )
 
-  const internalStaticRoutes = new Set([
-    '/',
-    '/about',
-    '/experience',
-    '/projects',
-    '/projects/personal-website',
-    '/projects/home-assistant',
-    '/projects/ai-chat-api',
-    '/education',
-    '/conferences',
-    '/skills',
-    '/contact',
-    '/cv',
-  ])
-
-  function isInternalRoute(pathname: string) {
-    if (!pathname.startsWith('/')) return false
-    if (internalStaticRoutes.has(pathname)) return true
-    if (pathname.startsWith('/experience/'))
-      return pathname.length > '/experience/'.length
-    if (pathname.startsWith('/projects/'))
-      return pathname.length > '/projects/'.length
-    return false
+  function addMessage(message: Omit<Message, 'id'>) {
+    setMessages((all) => [
+      ...all,
+      { ...message, id: (all.at(-1)?.id ?? 0) + 1 },
+    ])
   }
 
-  function getInternalRoutePath(candidate: string) {
-    if (candidate.startsWith('/')) {
-      const pathname = candidate.split(/[?#]/)[0]
-      return pathname && isInternalRoute(pathname) ? pathname : null
-    }
-
-    try {
-      const url = new URL(candidate)
-      const allowedOrigins = new Set([
-        window.location.origin,
-        'https://pedroduartek.com',
-        'https://www.pedroduartek.com',
-        'http://pedroduartek.com',
-        'http://www.pedroduartek.com',
-      ])
-
-      if (!allowedOrigins.has(url.origin)) {
-        return null
-      }
-
-      return isInternalRoute(url.pathname) ? url.pathname : null
-    } catch {
-      return null
-    }
-  }
-
-  async function send() {
-    if (awaitingReply) return
-    if (!input.trim()) return
-    if (!apiHealthy) {
-      setMessages((s) => [
-        ...s,
-        {
-          id: Date.now() + 1,
-          text: 'Sorry, the chat service is unavailable right now. Please try again later.',
-          from: 'bot',
-        },
-      ])
-      return
-    }
-    const text = input.trim()
-    const msg: Message = { id: Date.now(), text, from: 'user' }
-    setMessages((s) => [...s, msg])
+  async function send(question = input) {
+    const text = question.trim()
+    if (awaitingReply || !text) return
+    const history: ChatHistoryItem[] = messages
+      .filter((m) => !m.error)
+      .slice(-HISTORY_MESSAGES)
+      .map((m) => ({
+        role: m.from === 'user' ? 'user' : 'assistant',
+        content: m.text,
+      }))
+    const current = conversation.current
+    addMessage({ text, from: 'user' })
     setInput('')
     setAwaitingReply(true)
     try {
-      const res = await postJson(CHAT_API_URL, { message: text }, 2)
-
-      if (!res.ok) {
-        try {
-          console.error('ChatWidget fetch failed:', res.status)
-        } catch {}
-        const errorMessage = await readApiError(
-          res,
-          res.status === 429
-            ? 'The chat is busy right now. Please wait a minute and try again.'
-            : 'Sorry, the chat service is unavailable right now. Please try again later.',
-        )
-        setMessages((s) => [
-          ...s,
-          {
-            id: Date.now() + 1,
-            text: errorMessage,
-            from: 'bot',
-          },
-        ])
-        setAwaitingReply(false)
-        return
-      }
-
-      const data = await res.json()
-      const reply =
-        typeof data === 'string'
-          ? data
-          : data && typeof data === 'object'
-            ? (data.answer ??
-              data.reply ??
-              data.message ??
-              JSON.stringify(data))
-            : String(data)
-
-      try {
-        const textReply = String(reply)
-        const urlRegex = /(https?:\/\/[^\s]+)|\/(?!\d)[^\s]+/g
-        const matches = Array.from(textReply.matchAll(urlRegex)).map(
-          (m) => m[0],
-        )
-        if (matches.length > 0) {
-          let hasInternal = false
-          for (const matched of matches) {
-            if (getInternalRoutePath(matched)) {
-              hasInternal = true
-              break
-            }
-          }
-          if (!hasInternal) {
-            setMessages((s) => [
-              ...s,
-              {
-                id: Date.now() + 1,
-                text: 'Unable to find a response to your question',
-                from: 'bot',
-              },
-            ])
-            setAwaitingReply(false)
-            return
-          }
-        }
-      } catch {
-        // if URL parsing fails, fall back to showing the reply
-      }
-
-      setMessages((s) => [
-        ...s,
-        { id: Date.now() + 1, text: String(reply), from: 'bot' },
-      ])
-      setAwaitingReply(false)
+      const reply = await askChat(text, history, (written) => {
+        if (current === conversation.current) setPartial(written)
+      })
+      if (current !== conversation.current) return
+      addMessage({ text: reply, from: 'bot' })
     } catch (err: unknown) {
-      try {
-        console.error('ChatWidget error:', err)
-      } catch {}
-      setMessages((s) => [
-        ...s,
-        {
-          id: Date.now() + 1,
-          text: 'Sorry, the chat service is unavailable right now. Please try again later.',
-          from: 'bot',
-        },
-      ])
-      setAwaitingReply(false)
+      console.error('ChatWidget error:', err)
+      if (current !== conversation.current) return
+      addMessage({
+        text: err instanceof ChatError ? err.message : UNAVAILABLE,
+        from: 'bot',
+        error: true,
+      })
     }
+    setPartial('')
+    setAwaitingReply(false)
   }
+
+  function startOver() {
+    conversation.current++
+    setMessages([])
+    setPartial('')
+    setAwaitingReply(false)
+    inputRef.current?.focus()
+  }
+
+  function close() {
+    returnFocus.current = true
+    setOpen(false)
+  }
+
+  // The button is only on the page again once the chat is closed.
+  useEffect(() => {
+    if (open || !returnFocus.current) return
+    returnFocus.current = false
+    buttonRef.current?.focus()
+  }, [open])
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-40)))
+    } catch {
+      // Storage can be blocked. The chat still works, without surviving a reload.
+    }
+  }, [messages])
 
   const scrollToBottom = useCallback((behavior: ScrollBehavior = 'smooth') => {
     const el = containerRef.current
@@ -263,9 +202,9 @@ export default function ChatWidget() {
   // Focus input when opening
   useEffect(() => {
     // Only autofocus on desktop; on mobile let the user tap the input explicitly
-    if (open && isDesktop()) {
-      setTimeout(() => inputRef.current?.focus(), 50)
-    }
+    if (!open || !isDesktop()) return
+    const timer = setTimeout(() => inputRef.current?.focus(), 50)
+    return () => clearTimeout(timer)
   }, [open, isDesktop])
 
   // Keep drawer mounted briefly when closing to allow exit animation
@@ -282,8 +221,8 @@ export default function ChatWidget() {
   // Always follow the latest visible state, including the thinking indicator.
   useEffect(() => {
     if (messages.length === 0 && !awaitingReply) return
-    scrollToBottom('smooth')
-  }, [messages, awaitingReply, scrollToBottom])
+    scrollToBottom(partial ? 'auto' : 'smooth')
+  }, [messages, awaitingReply, partial, scrollToBottom])
 
   // Trigger the entrance animation after a short delay once API is healthy
   useEffect(() => {
@@ -325,6 +264,7 @@ export default function ChatWidget() {
       {/* Floating Button (only when closed) */}
       {!open && (
         <button
+          ref={buttonRef}
           type="button"
           aria-label="Open chat"
           onClick={() => setOpen(true)}
@@ -347,26 +287,46 @@ export default function ChatWidget() {
               : ''
           }`}
         >
-          <img
-            src={ollamaIcon}
-            alt="Chat bot"
-            className="h-10 w-10 rounded-full object-contain"
-          />
+          <svg
+            className="h-7 w-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12Z" />
+            <path d="M9 12h.01M13 12h.01M17 12h.01" />
+          </svg>
         </button>
       )}
 
       {/* Chat Drawer */}
       {renderDrawer && (
         <div
-          className={`fixed bottom-6 right-6 z-50 flex max-w-full origin-bottom-right transform-gpu flex-col overflow-hidden rounded-lg border-[3px] border-chat bg-surface-strong shadow-xl transition-[pointer-events] duration-[1ms] ease-linear ${
+          role="dialog"
+          aria-label="Chat"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') close()
+          }}
+          className={`fixed right-3 bottom-3 z-50 flex max-w-full md:right-6 md:bottom-6 origin-bottom-right transform-gpu flex-col overflow-hidden rounded-lg border-[3px] border-chat bg-surface-strong shadow-xl transition-[pointer-events] duration-[1ms] ease-linear ${
             open
               ? 'pointer-events-auto animate-drawer-in'
               : 'pointer-events-none animate-drawer-out'
           }`}
           style={{
             ...(isDesktop()
-              ? { width: chatSize.w, height: chatSize.h }
-              : { width: 320, height: DEFAULT_HEIGHT }),
+              ? {
+                  width: chatSize.w,
+                  height: chatSize.h,
+                  maxHeight: 'calc(100dvh - 3rem)',
+                }
+              : {
+                  width: 'calc(100% - 1.5rem)',
+                  height: 'min(75dvh, 600px)',
+                }),
           }}
         >
           {/* Resize handles — desktop only */}
@@ -391,9 +351,18 @@ export default function ChatWidget() {
           )}
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <div className="text-sm font-medium text-foreground">Chat</div>
+            {messages.length > 0 && (
+              <button
+                type="button"
+                onClick={startOver}
+                className="mr-2 ml-auto rounded-sm p-1 text-xs text-foreground-muted hover:text-foreground"
+              >
+                New chat
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={close}
               className="rounded-sm p-1 text-foreground-muted hover:text-foreground"
               aria-label="Close chat"
             >
@@ -403,8 +372,8 @@ export default function ChatWidget() {
           {showNote && (
             <div className="relative border-t border-yellow-700/20 bg-yellow-700/10 px-3 py-2 pr-10 text-xs text-amber-800 dark:text-yellow-100">
               <strong className="font-medium">Note: </strong>
-              This is a basic POC. Responses may be inaccurate. It only uses
-              content from this website to reply to your questions.
+              Answers are written by AI from the content of this website and may
+              be wrong. Questions are logged.
               <button
                 type="button"
                 aria-label="Dismiss note"
@@ -418,17 +387,27 @@ export default function ChatWidget() {
           <div className="relative flex min-h-0 flex-1 basis-0 flex-col gap-2 overflow-hidden p-3">
             <div
               ref={containerRef}
+              role="log"
+              aria-busy={awaitingReply}
               className="flex-1 overflow-auto overflow-x-hidden custom-scrollbar pr-[5px]"
             >
               <div className="flex flex-col gap-2">
                 {messages.length === 0 && (
                   <div className="text-sm text-foreground-subtle">
-                    Hey! 👋
-                    <br />
-                    <br />
                     I'm Pedro's AI assistant. Ask me anything about his
-                    experience, skills, projects, or background. I'll find the
-                    answer from this website for you.
+                    experience, skills, projects, or background.
+                    <div className="mt-3 flex flex-col items-start gap-2">
+                      {SUGGESTIONS.map((question) => (
+                        <button
+                          key={question}
+                          type="button"
+                          onClick={() => send(question)}
+                          className="rounded-full border border-border px-3 py-1.5 text-left text-foreground-muted transition hover:border-chat hover:text-foreground"
+                        >
+                          {question}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
                 {messages.map((m) => (
@@ -440,195 +419,25 @@ export default function ChatWidget() {
                         : 'bg-surface-muted text-foreground-muted'
                     }`}
                   >
-                    {m.from === 'bot'
-                      ? (() => {
-                          const rawText: string = m.text
-
-                          // Helper: parse inline URLs in a text segment
-                          const parseUrls = (
-                            segment: string,
-                            keyPrefix: string,
-                          ): React.ReactNode[] => {
-                            // Only consider slash-starting paths that are not just numeric
-                            const urlRegex =
-                              /(https?:\/\/[^\s]+)|\/(?!\d)[^\s]+/g
-                            const nodes: React.ReactNode[] = []
-                            let last = 0
-                            while (true) {
-                              const match = urlRegex.exec(segment)
-                              if (!match) break
-                              const idx = match.index
-                              if (idx > last) {
-                                nodes.push(
-                                  <span key={`${keyPrefix}-${nodes.length}`}>
-                                    {segment.slice(last, idx)}
-                                  </span>,
-                                )
-                              }
-                              const matched = match[0]
-                              const internalPath = getInternalRoutePath(matched)
-                              if (internalPath) {
-                                nodes.push(
-                                  <Link
-                                    key={`${keyPrefix}-${nodes.length}`}
-                                    to={internalPath}
-                                    className="text-blue-600 underline dark:text-indigo-300"
-                                    onClick={() => setOpen(false)}
-                                  >
-                                    {matched}
-                                  </Link>,
-                                )
-                              } else {
-                                nodes.push(
-                                  <a
-                                    key={`${keyPrefix}-${nodes.length}`}
-                                    href={matched}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-blue-600 underline dark:text-indigo-300"
-                                  >
-                                    {matched}
-                                  </a>,
-                                )
-                              }
-                              last = idx + matched.length
-                            }
-                            if (last < segment.length) {
-                              nodes.push(
-                                <span key={`${keyPrefix}-${nodes.length}`}>
-                                  {segment.slice(last)}
-                                </span>,
-                              )
-                            }
-                            return nodes
-                          }
-
-                          // Normalize: insert newlines before numbered items and dash/star bullets
-                          // that appear inline (preceded by non-newline chars)
-                          let text = rawText
-                          // newline before numbered items like "1. " or "2. "
-                          text = text.replace(/(?<!\n)(\d+\.\s)/g, '\n$1')
-                          // newline before indented dash bullets like "   - item"
-                          text = text.replace(/(?<!\n)(\s{2,}-\s)/g, '\n$1')
-
-                          // Split into lines and classify each
-                          const lines = text.split('\n')
-                          type LineInfo =
-                            | { type: 'numbered'; label: string }
-                            | { type: 'bullet'; content: string }
-                            | { type: 'text'; content: string }
-                          const classified: LineInfo[] = lines.map((line) => {
-                            const numberedMatch = line.match(/^\s*(\d+\.\s+.*)/)
-                            if (numberedMatch) {
-                              return {
-                                type: 'numbered',
-                                label: numberedMatch[1].trim(),
-                              }
-                            }
-                            const bulletMatch = line.match(/^\s*[-*]\s+(.*)/)
-                            if (bulletMatch) {
-                              return { type: 'bullet', content: bulletMatch[1] }
-                            }
-                            return { type: 'text', content: line }
-                          })
-
-                          // Group consecutive same-type lines, but numbered + following bullets stay together
-                          type Group =
-                            | { type: 'text'; lines: string[] }
-                            | { type: 'bullets'; lines: string[] }
-                            | {
-                                type: 'section'
-                                label: string
-                                items: string[]
-                              }
-                          const groups: Group[] = []
-
-                          for (const cl of classified) {
-                            if (cl.type === 'numbered') {
-                              groups.push({
-                                type: 'section',
-                                label: cl.label,
-                                items: [],
-                              })
-                            } else if (cl.type === 'bullet') {
-                              // attach to preceding section if exists, otherwise standalone bullet group
-                              const last = groups[groups.length - 1]
-                              if (last && last.type === 'section') {
-                                last.items.push(cl.content)
-                              } else if (last && last.type === 'bullets') {
-                                last.lines.push(cl.content)
-                              } else {
-                                groups.push({
-                                  type: 'bullets',
-                                  lines: [cl.content],
-                                })
-                              }
-                            } else {
-                              // plain text
-                              const last = groups[groups.length - 1]
-                              if (last && last.type === 'text') {
-                                last.lines.push(cl.content)
-                              } else {
-                                groups.push({
-                                  type: 'text',
-                                  lines: [cl.content],
-                                })
-                              }
-                            }
-                          }
-
-                          return groups.map((group, gi) => {
-                            if (group.type === 'section') {
-                              return (
-                                <div key={`${m.id}-g${gi}`} className="my-1">
-                                  <strong className="text-foreground">
-                                    {parseUrls(group.label, `${m.id}-g${gi}-h`)}
-                                  </strong>
-                                  {group.items.length > 0 && (
-                                    <ul className="list-disc list-inside space-y-0.5 mt-0.5 ml-2">
-                                      {group.items.map((item, li) => (
-                                        <li key={`${m.id}-g${gi}-li${li}`}>
-                                          {parseUrls(
-                                            item,
-                                            `${m.id}-g${gi}-li${li}`,
-                                          )}
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  )}
-                                </div>
-                              )
-                            }
-                            if (group.type === 'bullets') {
-                              return (
-                                <ul
-                                  key={`${m.id}-g${gi}`}
-                                  className="list-disc list-inside space-y-0.5 my-1"
-                                >
-                                  {group.lines.map((line, li) => (
-                                    <li key={`${m.id}-g${gi}-li${li}`}>
-                                      {parseUrls(
-                                        line,
-                                        `${m.id}-g${gi}-li${li}`,
-                                      )}
-                                    </li>
-                                  ))}
-                                </ul>
-                              )
-                            }
-                            // Regular text block
-                            const joined = group.lines.join('\n')
-                            return (
-                              <span key={`${m.id}-g${gi}`}>
-                                {parseUrls(joined, `${m.id}-g${gi}`)}
-                              </span>
-                            )
-                          })
-                        })()
-                      : m.text}
+                    {m.from === 'bot' ? (
+                      <ChatText
+                        text={m.text}
+                        onNavigate={() => setOpen(false)}
+                      />
+                    ) : (
+                      m.text
+                    )}
                   </div>
                 ))}
-                {awaitingReply && (
+                {partial && (
+                  <div className="max-w-[85%] rounded-lg bg-surface-muted p-2 text-sm wrap-break-word whitespace-pre-wrap text-foreground-muted">
+                    <ChatText
+                      text={partial}
+                      onNavigate={() => setOpen(false)}
+                    />
+                  </div>
+                )}
+                {awaitingReply && !partial && (
                   <output
                     aria-live="polite"
                     className="max-w-[80%] self-start rounded-lg bg-surface-muted p-2 text-sm text-foreground-subtle w-fit"
@@ -651,7 +460,7 @@ export default function ChatWidget() {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault()
-                      if (!awaitingReply) send()
+                      send()
                     }
                   }}
                   maxLength={500}
@@ -671,9 +480,7 @@ export default function ChatWidget() {
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  if (!awaitingReply) send()
-                }}
+                onClick={() => send()}
                 disabled={awaitingReply}
                 className={`rounded bg-chat px-3 py-2 text-sm font-medium text-white transition ${
                   awaitingReply

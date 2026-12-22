@@ -1,7 +1,7 @@
+import aiChatApiSlide from '../images/ai_chat_api_slide.webp'
 import casasIluminadasScreenshot from '../images/casas_iluminadas.webp'
 import duartekScreenshot from '../images/duartek.webp'
 import haScreenshot from '../images/ha.webp'
-import ollamaSlidePreview from '../images/ollama_slide.webp'
 import { getExperience } from '../utils/experience'
 import type { Project } from './types'
 
@@ -149,16 +149,17 @@ function getProjects(): Project[] {
       slug: 'ai-chat-api',
       title: 'AI Chat API',
       description:
-        'Serverless backend that powers the conversational assistant and Turnstile-protected email delivery for pedroduartek.com, running Llama 3.1 on Cloudflare Workers AI with a small knowledge base to keep responses grounded.',
+        'Serverless backend that powers the conversational assistant and Turnstile-protected email delivery for pedroduartek.com, running Gemma 4 on Cloudflare Workers AI and answering only from the content of this website.',
       problem:
         'I wanted the website assistant to answer from my real background, not from generic model guesses. The first version was a self-hosted .NET API with Ollama on a VPS. It worked, but it meant paying for and looking after a server just for a personal website.',
       approach:
-        'I rewrote it as a small TypeScript Cloudflare Worker that calls Llama 3.1 8B on Workers AI. It kept the same endpoints, knowledge base and guardrails, so the website did not change. Streaming responses, Turnstile-verified email delivery, exact rate limits per visitor and structured logging are all there, it fits in the free plan, and a deploy is one command. Answers are faster and better than with the 1B model the server could run.',
+        'I rewrote it as a small TypeScript Cloudflare Worker that calls Gemma 4 on Workers AI, with Llama 3.3 as backup. Its facts are built from the website content on every deploy, so the answers stay in step with the pages, and a fixed set of questions checks the answers before the model or the prompt changes. Streaming responses, Turnstile-verified email delivery, exact rate limits per visitor and structured logging are all there, it fits in the free plan, and a deploy is one command. Answers are faster and better than with the 1B model the server could run.',
       technologies: [
         'TypeScript',
         'Cloudflare Workers',
         'Workers AI',
-        'Llama 3.1',
+        'Gemma 4',
+        'Llama 3.3',
         'Durable Objects',
         'Cloudflare Turnstile',
         'Vitest',
@@ -171,8 +172,8 @@ function getProjects(): Project[] {
         summary:
           'A Cloudflare Worker that keeps responses grounded with a small knowledge base, streams answers, and protects the contact flow with Turnstile verification.',
         media: {
-          src: ollamaSlidePreview,
-          alt: 'Screenshot of the AI Chat API slide on the website',
+          src: aiChatApiSlide,
+          alt: 'Illustration of a chat conversation for the AI Chat API project',
           fit: 'cover',
           objectPosition: 'center',
         },
