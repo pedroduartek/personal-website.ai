@@ -4,7 +4,7 @@
   "skills": [
     {
       "group": "Backend",
-      "items": "C# / .NET 6–10, ASP.NET Core, Microservices architecture, REST APIs, Event-driven systems, Domain-driven design."
+      "items": "C# / .NET 6–10, ASP.NET Core, Microservices architecture, REST APIs, Event-driven systems, Domain-driven design, Authentication and SSO (Auth0, OAuth 2.0, OpenID Connect, SAML)."
     },
     {
       "group": "Data & Messaging",
@@ -30,6 +30,7 @@
   "experienceProse": {
     "1": [
       "**Responsible for the maintenance, design and development of core microservices** of the company like Identity Service, User Management, Export Service, Document Service and Home Page.",
+      "I **led the migration of the legacy identity platform to Auth0**, live since October 2026. The work covered moving the users and the single sign-on setup, a hybrid SSO fallback, a feature-flagged shutdown of the legacy platform, and the go-live checklist and rollback plan. I fixed sign-in issues live on launch day and in the days after, including **directly with the IT teams of customers**.",
       "I tackled a **major performance bottleneck in the Identity Service** where the /connect/token endpoint was averaging around 1.5 seconds per request under concurrent load, slowing down authentication across the platform. I redesigned the flow by introducing a distributed cache using Redis with TTL aligned to token expiration and added a circuit breaker to protect the system from cascading failures if Identity or cache dependencies became unstable. This reduced token retrieval latency from about 1.5 seconds to under 100 milliseconds, roughly a **93% improvement**, while significantly **reducing database load** and improving platform **resilience and scalability**.",
       "In parallel, I addressed broader **platform scalability and delivery challenges** where integrations required code changes and release cycles, CI/CD pipelines were difficult to maintain, and several services carried production vulnerabilities. I designed and delivered an Integrations Service that enabled configuration-driven integrations without code changes, led a cross-service initiative that **reduced production vulnerabilities to zero**, and migrated pipelines **from GoCD to Azure DevOps Pipelines** to standardize and automate deployments. These changes reduced integration setup delivery time from weeks to hours or days, improved CI/CD reliability and strengthened security posture."
     ],
