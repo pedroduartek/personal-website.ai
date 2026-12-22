@@ -88,10 +88,10 @@ export default function AiChatApiProjectPage() {
               What It Does
             </h2>
             <p className="mb-4">
-              Every response is grounded in a small knowledge base that contains
-              structured facts about my career, skills, projects, and contact
-              info. If the model can't answer from it, it says so explicitly
-              instead of guessing.
+              Every response is grounded in facts about my career, skills,
+              projects, and contact info, built from the content of this website
+              on every deploy. If the model can't answer from them, it says so
+              and points to the contact form instead of guessing.
             </p>
 
             <div className="space-y-3">
@@ -100,8 +100,9 @@ export default function AiChatApiProjectPage() {
                   <span className="inline-block rounded-sm border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                     POST /chat
                   </span>{' '}
-                  Accepts a user message, adds the knowledge base to the prompt,
-                  calls Llama 3.1 on Workers AI, and returns a JSON answer.
+                  Accepts a message and the last ones of the conversation, adds
+                  the facts to the prompt, calls Gemma 4 on Workers AI (Llama
+                  3.3 is the backup), and returns a JSON answer.
                 </p>
               </div>
 
