@@ -38,9 +38,9 @@ personal-website-ai/
 │   ├── src/content/     # structured site data
 │   ├── src/hooks/       # reusable hooks
 │   ├── src/utils/       # non-UI helpers
-│   └── src/test/        # Vitest + Testing Library
-├── docs/                # project notes
-└── scripts/             # workspace helpers
+│   ├── src/test/        # Vitest + Testing Library
+│   └── scripts/         # build, CV and social card generators
+└── .github/             # CI workflows and Dependabot
 ```
 
 ## Quality gates
