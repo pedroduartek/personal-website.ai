@@ -38,6 +38,12 @@ export interface ExperienceItem {
   logo?: string
 }
 
+export interface ProjectMilestone {
+  date: string
+  title: string
+  description: string
+}
+
 export interface Project {
   slug: string
   title: string
@@ -52,6 +58,8 @@ export interface Project {
   }
   screenshots?: string[]
   homeHero?: ProjectHeroContent
+  /** How the project changed, oldest first. */
+  history?: ProjectMilestone[]
   featured: boolean
   startDate: string
   endDate?: string

@@ -2,7 +2,8 @@ import aiChatApiSlide from '../images/ai_chat_api_slide.webp'
 import casasIluminadasScreenshot from '../images/casas_iluminadas.webp'
 import duartekScreenshot from '../images/duartek.webp'
 import finplanProjection from '../images/finplan_projection.webp'
-import haScreenshot from '../images/ha.webp'
+import haScreenshot from '../images/ha_dashboard_2026_12.webp'
+import offWorkCalendar from '../images/off_work_calendar.webp'
 import { getExperience } from '../utils/experience'
 import type { Project } from './types'
 
@@ -77,6 +78,26 @@ function getProjects(): Project[] {
           themeTreatment: 'header-logo',
         },
       },
+      history: [
+        {
+          date: '2026-02',
+          title: 'A portfolio with a command palette',
+          description:
+            'The first version had the main pages, the CV and a command palette. The chat assistant followed in the same month.',
+        },
+        {
+          date: '2026-07',
+          title: 'A CV that follows the site',
+          description:
+            'The CV became a file generated from the same content as the pages, so the two no longer drift apart.',
+        },
+        {
+          date: '2026-12',
+          title: 'A chat that remembers',
+          description:
+            'The assistant streams its answers and remembers the conversation, in the chat window and in the terminal, even after a reload.',
+        },
+      ],
       featured: true,
       startDate: '2026-02',
     },
@@ -113,6 +134,20 @@ function getProjects(): Project[] {
           objectPosition: 'center top',
         },
       },
+      history: [
+        {
+          date: '2026-03',
+          title: 'From Firebase to Vercel',
+          description:
+            'The site started on Firebase Hosting and moved to Vercel, with automatic checks for page size and Lighthouse scores.',
+        },
+        {
+          date: '2026-07',
+          title: 'Lighter on phones',
+          description:
+            'Phones now download images made for their size instead of the desktop ones.',
+        },
+      ],
       featured: true,
       startDate: '2026-03',
     },
@@ -144,6 +179,26 @@ function getProjects(): Project[] {
           fit: 'cover',
         },
       },
+      history: [
+        {
+          date: '2023-09',
+          title: 'The first setup',
+          description:
+            'A self-hosted Home Assistant for the house, built to run locally.',
+        },
+        {
+          date: '2026-07',
+          title: 'Energy joins the rooms',
+          description:
+            'At 800+ entities, the setup already covered solar and energy, the pool, cameras and secure remote access.',
+        },
+        {
+          date: '2026-12',
+          title: '1,500+ entities and a new look',
+          description:
+            'Frigate records the cameras locally, a tablet on the wall has its own dashboard, and the main one has a new theme. The dashboards are now kept in version control.',
+        },
+      ],
       featured: true,
       startDate: '2023-09',
     },
@@ -180,6 +235,26 @@ function getProjects(): Project[] {
           objectPosition: 'center',
         },
       },
+      history: [
+        {
+          date: '2026-02',
+          title: 'A .NET API with its own model',
+          description:
+            'ASP.NET Core with Ollama running Llama 3.2 1B in Docker containers, on a server I paid for and looked after. The facts were a file written by hand.',
+        },
+        {
+          date: '2026-03',
+          title: 'Streaming and a protected contact form',
+          description:
+            'Answers started to arrive word by word, and the API took over the emails of the contact form, protected by Cloudflare Turnstile.',
+        },
+        {
+          date: '2026-12',
+          title: 'A Cloudflare Worker with a larger model',
+          description:
+            'Rewritten in TypeScript, with no server and no monthly cost. Gemma 4 answers, Llama 3.3 is the backup, the facts come from the website content, and the chat remembers the conversation.',
+        },
+      ],
       featured: true,
       startDate: '2026-02',
     },
@@ -216,6 +291,76 @@ function getProjects(): Project[] {
           objectPosition: 'center top',
         },
       },
+      history: [
+        {
+          date: '2026-12',
+          title: 'Casas de Natal, the first version',
+          description:
+            'A map with plain pins, photos, ratings and comments, under a name that only worked for Christmas.',
+        },
+        {
+          date: '2026-12',
+          title: 'One name for both seasons',
+          description:
+            'It became Casas Iluminadas, with trees or pumpkins as pins that grow through 10 decoration levels.',
+        },
+        {
+          date: '2026-12',
+          title: 'A yearly contest',
+          description:
+            'A countdown, a public ranking and a winner, with a picture that each house can share.',
+        },
+      ],
+      featured: true,
+      startDate: '2026-12',
+    },
+    {
+      slug: 'off-work',
+      title: 'Off-Work',
+      description:
+        'A vacation booking app for small companies, built with my brother: workers ask for days off from their phone, and admins approve them with the balance, the team calendar and the on-call rota in view.',
+      problem:
+        'In many small companies vacations still live on paper, in messages or in a spreadsheet. Nobody is sure how many days are left, two people from the same group end up away at once, and the on-call rota is planned somewhere else.',
+      approach:
+        'One Cloudflare Worker serves the API, built with Hono, and the React app, with the data in D1 and a Durable Object per company for live updates. Each request shows the admin what matters for the decision: days left, who else is away and the on-call turns. The rota planner fills empty weeks fairly, the Portuguese national holidays are built in, and everything works in English and European Portuguese. One deployment can host several companies, each on its own subdomain.',
+      technologies: [
+        'React 19',
+        'TypeScript',
+        'Hono',
+        'Cloudflare Workers',
+        'Cloudflare D1',
+        'Durable Objects',
+        'Drizzle',
+        'Vitest',
+      ],
+      links: {
+        demo: 'https://offwork.pt',
+      },
+      homeHero: {
+        eyebrow: 'Vacation booking app',
+        summary:
+          'Workers ask for days off from their phone, and admins approve them with the balance, the team calendar and the on-call rota in view.',
+        media: {
+          src: offWorkCalendar,
+          alt: 'Off-Work team calendar with vacations and on-call turns of made-up people',
+          fit: 'cover',
+          objectPosition: 'left top',
+        },
+      },
+      history: [
+        {
+          date: '2026-12',
+          title: 'A server and a desktop app',
+          description:
+            'My brother started it with a .NET server and a separate app for the admin.',
+        },
+        {
+          date: '2026-12',
+          title: 'One web app for everyone',
+          description:
+            'I rewrote it as a single web app on Cloudflare that works on phones and computers, and we have kept adding to it since: half days, other absences, attachments and carried-over days.',
+        },
+      ],
       featured: true,
       startDate: '2026-12',
     },
@@ -253,6 +398,20 @@ function getProjects(): Project[] {
           objectPosition: 'left top',
         },
       },
+      history: [
+        {
+          date: '2026-11',
+          title: 'A local app instead of a spreadsheet',
+          description:
+            'It started as an app that ran only on my computer, checked month by month against the spreadsheet it replaced.',
+        },
+        {
+          date: '2026-12',
+          title: 'The same app, also in the cloud',
+          description:
+            'The storage was separated from the rest, so the app also runs as a Cloudflare Worker behind Cloudflare Access, with a quick way to add an expense from the phone.',
+        },
+      ],
       featured: true,
       startDate: '2026-11',
     },
@@ -269,6 +428,20 @@ function getProjects(): Project[] {
       links: {
         github: 'https://github.com/pedroduartek/prod-monitor',
       },
+      history: [
+        {
+          date: '2026-07',
+          title: 'Daily checks of the sites',
+          description:
+            'The first version opened each site in a real browser and checked certificates. Domain registrations were added days later.',
+        },
+        {
+          date: '2026-12',
+          title: 'Casas Iluminadas joins the list',
+          description:
+            'The monitor now also checks its map API, its redirects and that its admin area stays closed.',
+        },
+      ],
       featured: false,
       startDate: '2026-07',
     },

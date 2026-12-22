@@ -3,9 +3,11 @@ import { Link } from 'react-router'
 import Lightbox from 'yet-another-react-lightbox'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
 import 'yet-another-react-lightbox/styles.css'
+import ProjectHistory from '../../components/ProjectHistory'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'
-import haScreenshot from '../../images/ha.webp'
+import firstDashboard from '../../images/ha.webp'
+import haScreenshot from '../../images/ha_dashboard_2026_12.webp'
 
 const capabilityCards = [
   {
@@ -285,6 +287,20 @@ export default function HomeAssistantProjectPage() {
               ))}
             </div>
           </section>
+
+          <ProjectHistory
+            history={project.history}
+            comparison={{
+              before: {
+                src: firstDashboard,
+                alt: 'Earlier Home Assistant dashboard, dark, with one card per room',
+              },
+              after: {
+                src: haScreenshot,
+                alt: 'Home Assistant dashboard in December 2026, with a light glass theme',
+              },
+            }}
+          />
         </div>
       </div>
 

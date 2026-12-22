@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import GithubButton from '../../components/GithubButton'
+import ProjectHistory from '../../components/ProjectHistory'
 import PageSEO from '../../components/seo/PageSEO'
 import { projects } from '../../content/projects'
 
@@ -229,6 +230,8 @@ export default function ProdMonitorProjectPage() {
               </p>
             </div>
           </section>
+
+          <ProjectHistory history={project.history} />
         </div>
       </div>
     </>
