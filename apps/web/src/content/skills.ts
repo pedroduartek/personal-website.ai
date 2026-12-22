@@ -4,9 +4,9 @@ export const skills: SkillGroup[] = [
   {
     category: 'Backend',
     skills: [
-      { name: 'C#', startDate: '2020-03-01' },
-      { name: '.NET 6–10', startDate: '2020-03-01' },
-      { name: 'REST APIs', startDate: '2020-03-01' },
+      { name: 'C#', startDate: '2020-06-01' },
+      { name: '.NET 6–10', startDate: '2020-06-01' },
+      { name: 'REST APIs', startDate: '2020-06-01' },
       { name: 'ASP.NET Core', startDate: '2021-03-01' },
       { name: 'Microservices architecture', startDate: '2021-03-01' },
       { name: 'Event-driven systems', startDate: '2022-03-01' },
@@ -16,7 +16,7 @@ export const skills: SkillGroup[] = [
   {
     category: 'Data & Messaging',
     skills: [
-      { name: 'SQL Server', startDate: '2020-03-01' },
+      { name: 'SQL Server', startDate: '2020-06-01' },
       { name: 'Kafka', startDate: '2022-03-01' },
       { name: 'PostgreSQL', startDate: '2023-03-01' },
       { name: 'Elasticsearch', startDate: '2023-03-01' },
@@ -36,7 +36,7 @@ export const skills: SkillGroup[] = [
   {
     category: 'Testing',
     skills: [
-      { name: 'xUnit', startDate: '2020-03-01' },
+      { name: 'xUnit', startDate: '2020-06-01' },
       { name: 'Stryker Mutator', startDate: '2025-01-01' },
       { name: 'Vitest', startDate: '2026-02-01' },
       { name: 'Playwright', startDate: '2026-07-01' },

@@ -1,5 +1,5 @@
 /**
- * Calculate years and months of experience since March 2020
+ * Calculate years and months of experience since June 2020
  */
 export function getExperience(): {
   years: number
