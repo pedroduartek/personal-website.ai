@@ -13,6 +13,29 @@ import enhesaRooftop from '../../images/enhesa-team-rooftop.webp'
 const createCompanySlug = (company: string) =>
   company.toLowerCase().replace(/\s+/g, '-')
 
+const auth0Highlights = [
+  {
+    title: 'Users and single sign-on',
+    description:
+      'The migration covered the existing users and the single sign-on connections, on top of OAuth 2.0, OpenID Connect and SAML.',
+  },
+  {
+    title: 'A way back',
+    description:
+      'A hybrid SSO fallback, a rollback plan, and feature flags around the shutdown of the legacy platform kept the change under control.',
+  },
+  {
+    title: 'A go-live by checklist',
+    description:
+      'The launch in October 2026 followed a checklist prepared in advance, with the rollback plan ready next to it.',
+  },
+  {
+    title: 'Present after launch',
+    description:
+      'Sign-in issues were fixed live on the day and in the days after, including directly with the IT teams of customers.',
+  },
+]
+
 export default function ExperienceDetailPage() {
   const { id } = useParams<{ id: string }>()
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -219,6 +242,32 @@ export default function ExperienceDetailPage() {
             </div>
           ))}
         </div>
+
+        {companySlug === 'enhesa' && (
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-foreground">
+              Moving Sign-In To Auth0
+            </h2>
+            <p className="mt-2 mb-4 max-w-3xl text-foreground-muted">
+              Sign-in is the one feature every user depends on, so replacing the
+              platform behind it leaves little room for mistakes. I led the
+              migration from the legacy identity platform to Auth0 through its
+              go-live.
+            </p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {auth0Highlights.map((item) => (
+                <div key={item.title} className="theme-card p-5">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-foreground-muted">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {enhesaGallery.length > 0 && (
           <section className="mb-8">
