@@ -14,6 +14,13 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
+    category: 'Frontend',
+    skills: [
+      { name: 'TypeScript', startDate: '2026-02-01' },
+      { name: 'React', startDate: '2026-02-01' },
+    ],
+  },
+  {
     category: 'Data & Messaging',
     skills: [
       { name: 'SQL Server', startDate: '2020-06-01' },
@@ -30,6 +37,7 @@ export const skills: SkillGroup[] = [
       { name: 'Kubernetes', startDate: '2023-03-01' },
       { name: 'Azure DevOps Pipelines', startDate: '2023-03-01' },
       { name: 'ArgoCD', startDate: '2023-03-01' },
+      { name: 'Cloudflare Workers', startDate: '2026-12-01' },
       { name: 'Structurizr', startDate: '2026-01-01', endDate: '2026-08' },
     ],
   },
@@ -55,8 +63,8 @@ export const skills: SkillGroup[] = [
     category: 'Other',
     skills: [
       { name: 'Tech Lead experience', startDate: '2023-03-01' },
-      { name: 'Home Assistant', startDate: '2021-09-01' },
-      { name: 'Zigbee', startDate: '2021-09-01' },
+      { name: 'Home Assistant', startDate: '2023-09-01' },
+      { name: 'Zigbee', startDate: '2023-09-01' },
     ],
   },
 ]
