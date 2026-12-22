@@ -12,7 +12,7 @@ updated. One command regenerates `.docx` + `.pdf`.
 
 ## Baseline (current CV)
 4 pages, US Letter, Word / Aptos font. Sections, in order:
-1. **Header** — name, contact line (location, email, phone, LinkedIn).
+1. **Header** — name, contact line (location, email, LinkedIn).
 2. **Summary** — one paragraph.
 3. **Technical Skills** — 6 groups, each a bulleted line: Backend; Data &
    Messaging; Infrastructure & DevOps; Architecture & Leadership; Automation &
@@ -38,7 +38,6 @@ hyperlink colour, `•` bullets.
 - the Summary paragraph;
 - the per-group skill lists for the 6 Technical Skills groups;
 - the per-role prose descriptions in Professional Experience;
-- the phone number;
 - any CV-specific labels/wording.
 
 ## Components (`apps/web/scripts/cv/`)

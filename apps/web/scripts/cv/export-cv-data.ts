@@ -46,7 +46,6 @@ const build = {
     name: profile.name,
     role: profile.role,
     email: profile.email,
-    phone: cvData.phone,
     linkedin: profile.linkedin,
     linkedinHandle: profile.linkedinHandle,
     github: profile.github,

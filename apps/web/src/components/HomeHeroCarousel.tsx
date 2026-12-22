@@ -87,6 +87,13 @@ function getSlideTheme(slug: string) {
         badge: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
         mediaFrame: 'border-amber-300/20 dark:border-amber-300/20',
       }
+    case 'finplan':
+      return {
+        shell: 'to-transparent dark:via-cyan-500/10 dark:to-transparent',
+        halo: '',
+        badge: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-200',
+        mediaFrame: 'border-cyan-400/20 dark:border-cyan-400/20',
+      }
     case 'ai-chat-api':
       return {
         shell: 'to-transparent dark:via-indigo-500/10 dark:to-transparent',

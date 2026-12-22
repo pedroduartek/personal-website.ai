@@ -147,7 +147,7 @@ def build():
     add_run(name_p, p["name"], bold=True, size=NAME)
     contact = doc.add_paragraph()
     contact.paragraph_format.space_after = Pt(0)
-    add_run(contact, f"{p['location']}  |  {p['email']}  |  {p['phone']}")
+    add_run(contact, f"{p['location']}  |  {p['email']}")
     link_p = doc.add_paragraph()
     add_run(link_p, p["linkedin"].replace("https://www.", "").rstrip("/"), color=TEAL)
 

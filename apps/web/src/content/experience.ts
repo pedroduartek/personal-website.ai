@@ -11,6 +11,8 @@ export const experience: ExperienceItem[] = [
     startDate: '2023-03',
     location: 'Lisbon, Portugal',
     description: [
+      'Led the migration of the legacy identity platform to Auth0, live since October 2026, from moving the users and the single sign-on setup to the go-live checklist and the rollback plan',
+      'Kept the Auth0 switch controlled with a hybrid SSO fallback and a feature-flagged shutdown of the legacy platform, and fixed sign-in issues live on launch day and in the days after, including directly with the IT teams of customers',
       'Owned the design, maintenance, and evolution of core platform services, including Identity, User Management, Export, Document, and Home Page',
       'Removed a major bottleneck in the Identity Service token flow, cutting average latency from about 1.5 seconds to under 100 milliseconds by redesigning the flow, adding Redis caching aligned with token expiry, and introducing a circuit breaker',
       'Designed and delivered an Integrations Service that enabled configuration-driven integrations without code changes, reducing setup time from weeks to hours or days',
@@ -23,6 +25,10 @@ export const experience: ExperienceItem[] = [
     ],
     technologies: [
       'C# .NET 10',
+      'Auth0',
+      'OAuth 2.0',
+      'OpenID Connect',
+      'SAML',
       'Kafka',
       'Elasticsearch',
       'PostgreSQL',

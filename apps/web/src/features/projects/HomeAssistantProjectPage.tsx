@@ -39,9 +39,9 @@ const capabilityCards = [
       'Pool filtration runs a daily minimum but prefers hours with solar surplus, and the heat pump is coordinated the same way, so the pool costs less to run without any manual scheduling.',
   },
   {
-    title: 'AI cameras and security',
+    title: 'Cameras and security',
     description:
-      'Reolink cameras add person and animal detection, floodlights, and sirens, integrated alongside a mailbox-open detector and the household alarm, all surfaced in the same room-based dashboard.',
+      'Reolink cameras add person and animal detection, floodlights, and sirens. Frigate records everything locally, so nothing depends on a cloud subscription. It all sits alongside a mailbox-open detector and the household alarm, all surfaced in the same room-based dashboard.',
   },
   {
     title: 'Secure remote access',
@@ -70,6 +70,21 @@ const standoutAutomations = [
     title: 'Waste collection scheduler',
     description:
       'A single scheduler handles the recurring reminder logic for waste collection, including alternating pickup patterns that are easy to forget manually. It is a good example of using simple state and calendar logic to solve a real household annoyance.',
+  },
+]
+
+const upstreamFixes = [
+  {
+    title: 'hOn: extra sensors for Candy washers',
+    href: 'https://github.com/gvigroux/hon/pull/387',
+  },
+  {
+    title: 'Deye Cloud: telemetry of single-phase inverters',
+    href: 'https://github.com/PetePeter/ha-deyecloud-bridge/pull/2',
+  },
+  {
+    title: 'Fluidra: cooling modes for the Eco Elyo heat pump',
+    href: 'https://github.com/foXaCe/Fluidra-pool/pull/279',
   },
 ]
 
@@ -220,6 +235,31 @@ export default function HomeAssistantProjectPage() {
                 />
               </button>
             </div>
+          </section>
+
+          <section className="mb-12">
+            <h2 className="mb-4 text-2xl font-semibold text-foreground">
+              Fixes Sent Upstream
+            </h2>
+            <p className="mb-4">
+              When an open source integration does not cover one of my devices,
+              I send the change to its project instead of keeping it to myself.
+              These are merged:
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              {upstreamFixes.map((fix) => (
+                <li key={fix.href}>
+                  <a
+                    href={fix.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 underline dark:text-indigo-300"
+                  >
+                    {fix.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className="mb-12">

@@ -24,7 +24,7 @@ export type HomeHeroFeatureSlide = {
 export const commandPaletteHeroSlide: HomeHeroFeatureSlide = {
   slug: 'command-palette',
   title: 'Command Palette',
-  technologies: ['React 19', 'TypeScript 5', 'React Router'],
+  technologies: ['React 19', 'TypeScript', 'React Router'],
   href: '/',
   customMedia: 'command',
   opensCommandPalette: true,
@@ -56,7 +56,7 @@ export const commandPaletteHeroSlide: HomeHeroFeatureSlide = {
 export const terminalHeroSlide: HomeHeroFeatureSlide = {
   slug: 'terminal',
   title: 'Terminal Shell',
-  technologies: ['React 19', 'TypeScript 5'],
+  technologies: ['React 19', 'TypeScript'],
   href: '/',
   customMedia: 'terminal',
   desktopOnly: true,

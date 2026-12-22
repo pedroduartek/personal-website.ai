@@ -29,6 +29,9 @@ const AiChatApiProject = lazy(
 const CasasIluminadasProject = lazy(
   () => import('../features/projects/CasasIluminadasProjectPage'),
 )
+const FinplanProject = lazy(
+  () => import('../features/projects/FinplanProjectPage'),
+)
 const ProdMonitorProject = lazy(
   () => import('../features/projects/ProdMonitorProjectPage'),
 )
@@ -69,6 +72,7 @@ export const router = createBrowserRouter([
         path: 'projects/casas-iluminadas',
         element: <CasasIluminadasProject />,
       },
+      { path: 'projects/finplan', element: <FinplanProject /> },
       { path: 'projects/prod-monitor', element: <ProdMonitorProject /> },
       { path: 'education', element: <Education /> },
       { path: 'conferences', element: <Conferences /> },
