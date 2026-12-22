@@ -47,9 +47,19 @@ const projectHighlights = [
       'No accounts, so every write is guarded instead: Turnstile verified on the server, per-network rate limits, a spam filter for links, phone numbers and ads, repeated-comment blocking, community reports, and a moderation board with an approval mode.',
   },
   {
+    title: 'A contest every season',
+    description:
+      'Ratings close on Christmas Eve or Halloween night, with a countdown on the homepage. The best rated house wins, the ranking is published, and every house gets a picture of its place to share.',
+  },
+  {
+    title: 'Pins that grow with the votes',
+    description:
+      'Each house is a Christmas tree or a pumpkin on the map, with 10 decoration levels that go up with its ratings, comments and shares.',
+  },
+  {
     title: 'Private by default',
     description:
-      'Photos are re-encoded on the phone and the server strips every metadata segment before storing them. Raw IPs and device ids are never stored, only salted hashes, and there are no cookies or trackers.',
+      'Photos are re-encoded on the phone and the server strips every metadata segment before storing them. Raw IPs and device ids are never stored, only salted hashes. There are no cookies, and visits are counted with Cloudflare Web Analytics, which does not identify anyone.',
   },
 ]
 

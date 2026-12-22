@@ -1,6 +1,7 @@
 import aiChatApiSlide from '../images/ai_chat_api_slide.webp'
 import casasIluminadasScreenshot from '../images/casas_iluminadas.webp'
 import duartekScreenshot from '../images/duartek.webp'
+import finplanProjection from '../images/finplan_projection.webp'
 import haScreenshot from '../images/ha.webp'
 import { getExperience } from '../utils/experience'
 import type { Project } from './types'
@@ -55,7 +56,7 @@ function getProjects(): Project[] {
         'I built the site as an ongoing product rather than a one-off landing page. Recurring career information is centralized so the content stays consistent as it evolves, while each page keeps its own voice. On top of the core portfolio experience, I added an AI assistant, command palette, terminal experience, and direct contact flows protected with Cloudflare Turnstile to make the site both useful and memorable. AI helped me iterate quickly, but I kept ownership of the design choices, architecture, copy, and quality bar.',
       technologies: [
         'React 19',
-        'TypeScript 5',
+        'TypeScript',
         'Vite',
         'Tailwind CSS',
         'React Router',
@@ -90,7 +91,7 @@ function getProjects(): Project[] {
         'I built a focused React SPA around the main customer journeys: homepage, watch repair and maintenance, weddings, and contacts. Business details, route-level SEO metadata, and reusable copy live in centralized content files so the site stays consistent as details evolve. On top of that, I added lazy-loaded routes, an error boundary, responsive layouts, WebP image delivery, LocalBusiness structured data, and tests covering navigation, accessibility, and SEO behavior so the final site feels tailored rather than templated.',
       technologies: [
         'React 19',
-        'TypeScript 5',
+        'TypeScript',
         'Vite',
         'Tailwind CSS 4',
         'React Router 7',
@@ -119,14 +120,15 @@ function getProjects(): Project[] {
       slug: 'home-assistant',
       title: 'Home Assistant: Local-First Smart Home',
       description:
-        'My self-hosted Home Assistant setup: a local-first smart home that now spans 800+ entities across 14 rooms, with a room-first dashboard, solar and energy optimization, pool automation, AI cameras, and secure remote access, all favouring reliability over novelty.',
+        'My self-hosted Home Assistant setup: a local-first smart home that now spans 1,500+ entities and 100 automations across 11 areas, with a room-first dashboard, solar and energy optimization, pool automation, cameras recorded locally, and secure remote access, all favouring reliability over novelty.',
       problem:
         'I wanted a smart home that removed friction from everyday life without turning the house into a gadget demo that only I could understand. That meant local control where possible, dashboards the whole household can use, and automations, including the energy and solar layer, that earn their place through reliability rather than novelty.',
       approach:
-        'It runs on Home Assistant OS with a large ZHA Zigbee network, mobile presence, and a Lovelace dashboard organized around rooms. Beyond lighting, covers, gates, climate, alarm and reminders, it now runs a solar and energy layer on a Deye inverter and battery, shifting high-draw appliances (pool pump, car charger, water heater) onto real solar surplus and tracking the savings; pool filtration and heating on that same surplus; Reolink cameras with AI detection; and secure remote access over a Cloudflare Tunnel (no open ports, 2FA, geo-block, rate limiting). The rule across every automation stays the same: if it adds complexity without clearly improving daily life, it does not stay.',
+        'It runs on Home Assistant OS with a large ZHA Zigbee network, mobile presence, and a Lovelace dashboard organized around rooms. Beyond lighting, covers, gates, climate, alarm and reminders, it now runs a solar and energy layer on a Deye inverter and battery, shifting high-draw appliances (pool pump, car charger, water heater) onto real solar surplus and tracking the savings; pool filtration and heating on that same surplus; Reolink cameras with person and animal detection, recorded locally by Frigate; and secure remote access over a Cloudflare Tunnel (no open ports, 2FA, geo-block, rate limiting). The rule across every automation stays the same: if it adds complexity without clearly improving daily life, it does not stay.',
       technologies: [
         'Home Assistant OS',
         'Zigbee (ZHA)',
+        'Frigate',
         'Reolink',
         'Cloudflare Tunnel',
         'Lovelace',
@@ -135,7 +137,7 @@ function getProjects(): Project[] {
       homeHero: {
         eyebrow: 'Smart home & energy',
         summary:
-          'A self-hosted, local-first home across 800+ entities and 14 rooms: a room-first dashboard, solar and energy optimization on a Deye inverter and battery, pool automation, and AI cameras.',
+          'A self-hosted, local-first home across 1,500+ entities and 11 areas: a room-first dashboard, solar and energy optimization on a Deye inverter and battery, pool automation, and locally recorded cameras.',
         media: {
           src: haScreenshot,
           alt: 'Home Assistant dashboard screenshot',
@@ -185,11 +187,11 @@ function getProjects(): Project[] {
       slug: 'casas-iluminadas',
       title: 'Casas Iluminadas',
       description:
-        'A public, mobile-first map of decorated houses for Christmas and Halloween. Anyone can find the best-lit houses nearby, add a house with photos and short clips, rate it, comment, and get directions, with no account and no app to install.',
+        'A public, mobile-first map of decorated houses for Christmas and Halloween. Anyone can find the best-lit houses nearby, add a house with photos and short clips, rate it, comment, and get directions, with no account and no app to install. A yearly contest picks the best-lit house.',
       problem:
         'Every December people drive around looking for the houses that go all out with lights, but the good ones spread by word of mouth and are easy to miss. I wanted one place to find them on a map, built for a phone in a car at night, open to anyone without sign-up, and safe to run in public: resistant to spam and abuse, private by default, and free to host with no risk of a surprise bill.',
       approach:
-        "It runs entirely on Cloudflare's free tier: a Worker serves the static frontend and the API, D1 stores houses, ratings and comments, and R2 stores the media. The frontend is plain HTML, CSS and ES modules with Leaflet, with no build step. Photos are resized and re-encoded on the phone and the server strips all metadata; clips of up to 5 seconds are recorded with the site's own camera or re-recorded from the gallery, which drops sound and location. Every write goes through Turnstile, per-network rate limits, a spam filter and community reports with a moderation board, and hard budget ceilings refuse uploads long before the free tier runs out. Link previews are generated per house, with its photo, rating and address.",
+        "It runs entirely on Cloudflare's free tier: a Worker serves the static frontend and the API, D1 stores houses, ratings and comments, and R2 stores the media. The frontend is plain HTML, CSS and ES modules with Leaflet, with no build step. Photos are resized and re-encoded on the phone and the server strips all metadata; clips of up to 5 seconds are recorded with the site's own camera or re-recorded from the gallery, which drops sound and location. Every write goes through Turnstile, per-network rate limits, a spam filter and community reports with a moderation board, and hard budget ceilings refuse uploads long before the free tier runs out. Link previews are generated per house, with its photo, rating and address. Each season runs a contest: ratings close on Christmas Eve or Halloween night, the winner is announced at once, and the map pins grow through 10 decoration levels as a house gets ratings, comments and shares.",
       technologies: [
         'Cloudflare Workers',
         'Cloudflare D1',
@@ -218,14 +220,51 @@ function getProjects(): Project[] {
       startDate: '2026-12',
     },
     {
+      slug: 'finplan',
+      title: 'Finplan',
+      description:
+        'A household finance planner that replaces the usual budget spreadsheet: a monthly close, budget rules with a start date, scenarios, and a projection of net worth month by month.',
+      problem:
+        'A budget spreadsheet mixes what happened with what is planned, so changing an assumption rewrites the past and comparing two plans means copying the whole file. I wanted closed months to stay as history, every assumption to have a start date, and "what if" questions to be answered side by side, with the data under my control.',
+      approach:
+        'The data file stores only what was observed or decided, validated with Zod, and a pure projection engine derives everything else, so it is easy to test. A small Hono server reads and writes that one file atomically, with revision checks and backups. The React interface covers the monthly close, a year review against the plan, goals, loans with early repayment, scenarios and pattern charts. The same app runs on my own computer or as a Cloudflare Worker with the data in R2, where Cloudflare Access handles sign-in and the Worker checks the token again on every request.',
+      technologies: [
+        'React 19',
+        'TypeScript',
+        'Hono',
+        'Zod',
+        'Recharts',
+        'Vite',
+        'Cloudflare Workers',
+        'Cloudflare R2',
+        'Vitest',
+      ],
+      links: {
+        github: 'https://github.com/pedroduartek/finplan',
+      },
+      homeHero: {
+        eyebrow: 'Household finance planner',
+        summary:
+          'A planner that replaces the budget spreadsheet: closed months stay as history, assumptions have a start date, and scenarios project net worth side by side.',
+        media: {
+          src: finplanProjection,
+          alt: 'Finplan projection screen with two scenarios, using made-up data',
+          fit: 'cover',
+          objectPosition: 'left top',
+        },
+      },
+      featured: true,
+      startDate: '2026-11',
+    },
+    {
       slug: 'prod-monitor',
       title: 'Production Monitor',
       description:
         'A synthetic-monitoring service that runs real end-to-end checks against all my production apps every day and emails a report: instantly when something breaks, and a weekly digest when everything is healthy.',
       problem:
-        'I run several independent production apps (three public sites and a self-hosted API) and wanted to know they were actually working before a user told me otherwise, without paying for a monitoring SaaS or babysitting dashboards. The checks had to be real (a rendered page, a valid certificate, a live API) rather than a shallow ping, and the alerting had to stay quiet when all was well and be immediate when it was not.',
+        'I run several independent production apps (four public sites and the APIs behind them) and wanted to know they were actually working before a user told me otherwise, without paying for a monitoring SaaS or babysitting dashboards. The checks had to be real (a rendered page, a valid certificate, a live API) rather than a shallow ping, and the alerting had to stay quiet when all was well and be immediate when it was not.',
       approach:
-        'I built it as a small .NET 10 console app, using Playwright for .NET, that GitHub Actions runs on a daily cron. It loads each site in a real browser and asserts it renders, verifies the Open Graph image resolves, checks that every TLS certificate still has at least two weeks of validity, and confirms the AI chat API is healthy indirectly through the chat launcher on the site, which only appears once the browser reaches the health endpoint. It then emails a report through the same Brevo account as the API (via MailKit): any failure alerts immediately and exits non-zero, while a passing run only emails once a week.',
+        'I built it as a small .NET 10 console app, using Playwright for .NET, that GitHub Actions runs on a daily cron. It loads each site in a real browser and asserts it renders, verifies the Open Graph image resolves, checks that every TLS certificate still has at least two weeks of validity and every domain at least 30 days of registration, checks that the Casas Iluminadas map API returns data and that its admin area stays closed, and confirms the AI chat API is healthy indirectly through the chat launcher on the site, which only appears once the browser reaches the health endpoint. It then emails a report through the same Brevo account as the API (via MailKit): any failure alerts immediately and exits non-zero, while a passing run only emails once a week.',
       technologies: ['C#', '.NET 10', 'Playwright', 'MailKit', 'Brevo'],
       links: {
         github: 'https://github.com/pedroduartek/prod-monitor',

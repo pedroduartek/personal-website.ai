@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import CasasIluminadasProjectPage from '../features/projects/CasasIluminadasProjectPage'
 import DuartekProjectPage from '../features/projects/DuartekProjectPage'
+import FinplanProjectPage from '../features/projects/FinplanProjectPage'
 import HomeAssistantProjectPage from '../features/projects/HomeAssistantProjectPage'
 import OurivesariaRinchoaProjectPage from '../features/projects/OurivesariaRinchoaProjectPage'
 
@@ -102,5 +103,32 @@ describe('CasasIluminadasProjectPage', () => {
       'href',
       'https://github.com/pedroduartek/casas-iluminadas',
     )
+  })
+})
+
+describe('project pages', () => {
+  it('has a sitemap entry and a route for every project', async () => {
+    const { projects } = await import('../content/projects')
+    const { router } = await import('../app/router')
+    const { default: sitemap } = await import('../../public/sitemap.xml?raw')
+    const paths = router.routes[0].children?.map((route) => route.path)
+    for (const { slug } of projects) {
+      expect(sitemap).toContain(`/projects/${slug}<`)
+      expect(paths).toContain(`projects/${slug}`)
+    }
+  })
+
+  it('renders the Finplan page with its repository', () => {
+    render(
+      <MemoryRouter>
+        <FinplanProjectPage />
+      </MemoryRouter>,
+    )
+    expect(
+      screen.getByRole('heading', { name: 'Finplan', level: 1 }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /view repository on github/i }),
+    ).toHaveAttribute('href', 'https://github.com/pedroduartek/finplan')
   })
 })

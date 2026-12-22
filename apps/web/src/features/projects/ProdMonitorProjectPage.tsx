@@ -117,6 +117,28 @@ export default function ProdMonitorProjectPage() {
 
               <div className="theme-card p-5">
                 <h3 className="mb-2 text-lg font-semibold text-foreground">
+                  Domains stay registered
+                </h3>
+                <p className="text-sm text-foreground-muted">
+                  Every domain must have at least 30 days of registration left,
+                  read from the registry or, for .pt domains, from a WHOIS
+                  service.
+                </p>
+              </div>
+
+              <div className="theme-card p-5">
+                <h3 className="mb-2 text-lg font-semibold text-foreground">
+                  Private areas stay closed
+                </h3>
+                <p className="text-sm text-foreground-muted">
+                  The Casas Iluminadas map API must return data, its old links
+                  must reach the domain, and its admin area must refuse anyone
+                  who is not signed in.
+                </p>
+              </div>
+
+              <div className="theme-card p-5">
+                <h3 className="mb-2 text-lg font-semibold text-foreground">
                   API health, through the UI
                 </h3>
                 <p className="text-sm text-foreground-muted">
