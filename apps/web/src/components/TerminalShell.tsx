@@ -13,6 +13,11 @@ import {
   sendContactEmail,
 } from '../utils/contactEmail'
 import {
+  loadTerminalChat,
+  saveTerminalChat,
+  terminalChatLines,
+} from '../utils/terminalChat'
+import {
   getTerminalAutocompleteSuggestions,
   runCommand,
 } from '../utils/terminalCommands'
@@ -89,9 +94,10 @@ function AsciiArt({
 }
 
 export default function TerminalShell({ onClose }: TerminalShellProps) {
+  const [restoredChat] = useState(loadTerminalChat)
   const [lines, setLines] = useState<
     Array<{ id: number; text: string; type: 'out' | 'in' }>
-  >([])
+  >(() => terminalChatLines(restoredChat))
   const [pendingConfirm, setPendingConfirm] = useState<null | {
     id: string
     message: string
@@ -103,8 +109,8 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
   const [suggestionIndex, setSuggestionIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
-  const [chatMode, setChatMode] = useState(false)
-  const chatHistoryRef = useRef<ChatHistoryItem[]>([])
+  const [chatMode, setChatMode] = useState(restoredChat.chatMode)
+  const chatHistoryRef = useRef<ChatHistoryItem[]>(restoredChat.history)
   const [chatAwaiting, setChatAwaiting] = useState(false)
   const [commandBusy, setCommandBusy] = useState(false)
   const [emailComposer, setEmailComposer] = useState<EmailComposerState | null>(
@@ -437,6 +443,12 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
     return () => window.clearTimeout(timeoutId)
   }, [commandBusy, emailSending, focusPrompt])
 
+  // Every answer and every clear changes the lines.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: lines tells when the chat changed
+  useEffect(() => {
+    saveTerminalChat({ history: chatHistoryRef.current, chatMode })
+  }, [lines, chatMode])
+
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
       if (
@@ -753,8 +765,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
     let apiFeatureAvailable = apiAvailable === true
 
     if (cmd === 'clear') {
-      setLines([])
-      chatHistoryRef.current = []
+      clearTerminal()
       return
     }
 
@@ -1089,8 +1100,13 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
       navigateHistory('next')
     } else if ((e.ctrlKey || e.metaKey) && e.key === 'l') {
       e.preventDefault()
-      setLines([])
+      clearTerminal()
     }
+  }
+
+  function clearTerminal() {
+    setLines([])
+    chatHistoryRef.current = []
   }
 
   function handleClearMouseDown(e: React.MouseEvent<HTMLButtonElement>) {
@@ -1117,7 +1133,7 @@ export default function TerminalShell({ onClose }: TerminalShellProps) {
           <button
             type="button"
             onMouseDown={handleClearMouseDown}
-            onClick={() => setLines([])}
+            onClick={clearTerminal}
             className="text-xs text-gray-400 hover:text-white"
           >
             clear
