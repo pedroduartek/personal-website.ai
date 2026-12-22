@@ -2,6 +2,9 @@ import { CHAT_STREAM_API_URL, postJson, readApiError } from './apiClient'
 
 export type ChatHistoryItem = { role: 'user' | 'assistant'; content: string }
 
+/** How many of the last messages the chat API uses. */
+export const HISTORY_MESSAGES = 6
+
 /** An error whose message can be shown to the visitor. */
 export class ChatError extends Error {}
 

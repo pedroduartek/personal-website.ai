@@ -1,7 +1,12 @@
 import type React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useChatAvailability } from '../hooks/useChatAvailability'
-import { askChat, ChatError, type ChatHistoryItem } from '../utils/chatStream'
+import {
+  askChat,
+  ChatError,
+  type ChatHistoryItem,
+  HISTORY_MESSAGES,
+} from '../utils/chatStream'
 import { OPEN_CHAT_WIDGET_EVENT } from '../utils/chatWidget'
 import ChatText from './ChatText'
 import ThinkingIndicator from './ThinkingIndicator'
@@ -15,7 +20,6 @@ type Message = {
 }
 
 const STORAGE_KEY = 'chat-messages'
-const HISTORY_MESSAGES = 6
 const UNAVAILABLE =
   'Sorry, the chat service is unavailable right now. Please try again later.'
 const SUGGESTIONS = [

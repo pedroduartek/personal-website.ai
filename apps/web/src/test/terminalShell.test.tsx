@@ -21,6 +21,7 @@ function renderTerminalShell({
 
 describe('TerminalShell email command', () => {
   beforeEach(() => {
+    sessionStorage.clear()
     resetApiAvailabilityCache()
     vi.stubGlobal(
       'fetch',
@@ -274,6 +275,103 @@ describe('TerminalShell email command', () => {
     await waitFor(() => {
       expect(screen.queryByText(chatReply)).not.toBeInTheDocument()
     })
+  })
+
+  it('remembers the chat until clear, without interrupted questions', async () => {
+    const user = userEvent.setup()
+    const chatBodies: { message: string; history: unknown[] }[] = []
+    let finishLate: (() => void) | undefined
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== 'POST') return new Response(null, { status: 200 })
+        const body = JSON.parse(String(init.body))
+        chatBodies.push(body)
+        if (body.message === 'late') {
+          await new Promise<void>((resolve) => {
+            finishLate = resolve
+          })
+        }
+        return Response.json({ answer: `Answer to ${body.message}` })
+      }),
+    )
+    renderTerminalShell()
+    const ask = async (command: string) => {
+      const input = await screen.findByRole('textbox')
+      await waitFor(() => expect(input).toBeEnabled())
+      await user.type(input, `${command}{enter}`)
+    }
+
+    await ask('chat one')
+    await screen.findByText('Answer to one')
+    await ask('chat')
+    await ask('late')
+    await waitFor(() => expect(finishLate).toBeDefined())
+    fireEvent.keyDown(document, { key: 'c', ctrlKey: true })
+    fireEvent.keyDown(document, { key: 'c', ctrlKey: true })
+    finishLate?.()
+
+    await ask('chat')
+    await ask('two')
+    await screen.findByText('Answer to two')
+    const first = [
+      { role: 'user', content: 'one' },
+      { role: 'assistant', content: 'Answer to one' },
+    ]
+    expect(chatBodies.map((body) => body.history)).toEqual([[], first, first])
+
+    await ask('clear')
+    await ask('three')
+    await screen.findByText('Answer to three')
+    expect(chatBodies.at(-1)?.history).toEqual([])
+  })
+
+  it('keeps the chat after a reload, without other commands, until cleared', async () => {
+    const user = userEvent.setup()
+    const histories: unknown[][] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method !== 'POST') return new Response(null, { status: 200 })
+        const body = JSON.parse(String(init.body))
+        histories.push(body.history)
+        return Response.json({
+          answer: `Answer to ${body.message}\nSecond line`,
+        })
+      }),
+    )
+    const ask = async (command: string) => {
+      const input = await screen.findByRole('textbox')
+      await waitFor(() => expect(input).toBeEnabled())
+      await user.type(input, `${command}{enter}`)
+    }
+
+    const first = renderTerminalShell()
+    await ask('ls about')
+    await screen.findByText('Usage: ls')
+    await ask('chat')
+    await ask('one')
+    await screen.findByText('Second line')
+    first.unmount()
+
+    const second = renderTerminalShell()
+    expect(screen.getByText('> one')).toBeInTheDocument()
+    expect(screen.getByText('Answer to one')).toBeInTheDocument()
+    expect(screen.queryByText('Usage: ls')).not.toBeInTheDocument()
+    await ask('two')
+    await screen.findByText('Answer to two')
+    expect(histories[1]).toEqual([
+      { role: 'user', content: 'one' },
+      { role: 'assistant', content: 'Answer to one\nSecond line' },
+    ])
+
+    await user.click(screen.getByRole('button', { name: 'clear' }))
+    second.unmount()
+    renderTerminalShell()
+    expect(screen.queryByText('> one')).not.toBeInTheDocument()
+    await ask('chat three')
+    await screen.findByText('Answer to three')
+    expect(histories[2]).toEqual([])
   })
 
   it('does not enter chat mode when the chat API health check fails', async () => {
